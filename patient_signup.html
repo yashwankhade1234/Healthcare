@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b5f91">
+
+    <title>HealthCare+ | Patient Registration</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            color: #173b45;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(11, 95, 145, 0.12);
+        }
+
+        .side-panel {
+            background: linear-gradient(145deg, #075985, #0b83bd);
+            color: white;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #b9e9ff;
+        }
+
+        .side-panel h1 {
+            font-size: 34px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .side-panel p {
+            color: #e2f4ff;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .features {
+            margin-top: 28px;
+            line-height: 2.5;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 45px 45px;
+        }
+
+        .form-section h2 {
+            color: #123e55;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718895;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d7e5ec;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #0b83bd;
+            box-shadow: 0 0 0 3px rgba(11, 131, 189, 0.10);
+        }
+
+        .otp-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .otp-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .small-btn {
+            padding: 0 13px;
+            border: none;
+            border-radius: 9px;
+            background: #e4f4fc;
+            color: #0879b3;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .small-btn:hover {
+            background: #d1ecfa;
+        }
+
+        .create-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #0b6fa5;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .create-btn:hover {
+            background: #075985;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #718895;
+        }
+
+        a {
+            color: #0879b3;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .side-panel {
+                padding: 28px;
+            }
+
+            .logo {
+                margin-bottom: 22px;
+            }
+
+            .side-panel h1 {
+                font-size: 27px;
+            }
+
+            .features {
+                margin-top: 12px;
+            }
+
+            .form-section {
+                padding: 30px 22px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .otp-row {
+                flex-wrap: wrap;
+            }
+
+            .small-btn {
+                min-height: 42px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="css/polish.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="container">
+
+        <section class="side-panel">
+
+            <div class="logo">HealthCare<span>+</span></div>
+
+            <h1>Create Your<br>Patient Account</h1>
+
+            <p>
+                Join HealthCare+ to access healthcare awareness,
+                medical camp updates and patient services.
+            </p>
+
+            <div class="features">
+                ✓ Secure Patient Account<br>
+                ✓ Health learning with linked sources<br>
+                ✓ Medical Camp Registration<br>
+                ✓ Patient Support Services
+            </div>
+
+        </section>
+
+        <section class="form-section">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Enter your details to register as a patient.
+            </p>
+
+            <form id="signupForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="fullname">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullname"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Create a username"
+                            autocomplete="username"
+                            minlength="4"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="mobile">Mobile Number</label>
+
+                        <input type="tel" id="mobile" placeholder="Enter phone number" maxlength="18" inputmode="tel" autocomplete="tel">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="create-btn">
+                    Create Patient Account →
+                </button>
+
+                <p id="message"></p>
+                <p class="subtitle" style="font-size:11px;margin-top:10px">SMS/OTP verification is not configured. Use a strong password and do not enter sensitive medical details unless this service is deployed securely.</p>
+
+            </form>
+
+            <div class="bottom-text">
+                Already have an account?
+                <a href="patient_login.html">Login Here</a>
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+    const signupForm = document.getElementById("signupForm");
+    const mobile = document.getElementById("mobile");
+    const message = document.getElementById("message");
+    signupForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (password.length < 8) {
+            message.style.color = "red";
+            message.textContent =
+                "Password must contain at least 8 characters.";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            message.style.color = "red";
+            message.textContent =
+                "Passwords do not match.";
+            return;
+        }
+
+        const submit = signupForm.querySelector('[type="submit"]');
+        submit.disabled = true;
+        message.style.color = "#0b6fa5";
+        message.textContent = "Creating your account…";
+        try {
+            const response = await fetch("/api/auth/signup", {
+                method: "POST", credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: document.getElementById("fullname").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    username: document.getElementById("username").value.trim(),
+                    phone: mobile.value.trim(),
+                    password
+                })
+            });
+            const result = await readSignupResponse(response);
+            if (!response.ok) throw new Error(result.error || "Account could not be created.");
+            message.style.color = "#13805f";
+            message.textContent = "Account created. Opening your patient dashboard…";
+            location.href = result.redirect;
+        } catch (error) {
+            message.style.color = "#b74444";
+            message.textContent = error.message.includes("Failed to fetch")
+                ? "Start node .\\server.mjs from the Prototype folder and open the URL it prints."
+                : error.message;
+        } finally { submit.disabled = false; }
+    });
+
+    async function readSignupResponse(response) {
+        const raw = await response.text();
+        if (response.status === 405) throw new Error("This page is on a static preview, not the HealthCare server. Start node .\\server.mjs from the Prototype folder and open the URL it prints.");
+        if (!raw.trim()) throw new Error(`The patient signup API returned an empty response (HTTP ${response.status}). Start the Node server and use the URL it prints.`);
+        try { return JSON.parse(raw); }
+        catch { throw new Error(`The patient signup API returned a non-JSON response (HTTP ${response.status}). Open this page from the Node server URL.`); }
+    }
+</script>
+
+<script src="js/translations-static.js"></script>
+<script src="js/language-client.js"></script>
+</body>
+</html>

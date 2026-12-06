@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/footer.css">
+<title>Verified Medical Information | HealthCare+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --primary:#087f78;--dark:#075e59;--mint:#e8f7f4;
+ --ink:#172b35;--muted:#71818a;--line:#e6edef;
+ --bg:#f5f8f9;--white:#fff;--shadow:0 12px 35px rgba(25,55,65,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}
+a{text-decoration:none;color:var(--primary)}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;font:800 19px Manrope}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--primary);color:white;display:grid;place-items:center;font-size:23px}
+.brand span:last-child{color:var(--primary)}
+.top-link{font-size:13px;font-weight:700;color:#52636c}
+.hero{background:linear-gradient(115deg,#073f45,#087f78 65%,#25a99a);color:white;padding:54px 6% 65px;position:relative;overflow:hidden}
+.hero:after{content:"+";position:absolute;right:10%;top:-90px;font-size:340px;color:#ffffff0d}
+.hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a9e9dc;margin-bottom:15px}
+.hero h1{font:800 clamp(30px,4vw,46px)/1.15 Manrope;max-width:700px;margin-bottom:15px}
+.hero p{color:#d3eeea;max-width:700px;line-height:1.75;font-size:15px}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:12px;color:#d4eeea}
+.main{max-width:1180px;margin:-25px auto 60px;padding:0 22px;position:relative;z-index:2}
+.search-panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.search-box{flex:1;position:relative}
+.search-box input{width:100%;border:1px solid var(--line);background:#f8fafb;padding:14px 15px 14px 43px;border-radius:11px;outline:none;font-size:14px}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #087f7815}
+.search-icon{position:absolute;left:15px;top:13px;color:#84949b;font-size:17px}
+.filter-btn{border:1px solid var(--line);background:white;padding:13px 18px;border-radius:10px;color:#4e626b;font-weight:700;font-size:13px}
+.filter-btn.active{background:var(--primary);border-color:var(--primary);color:white}
+.category-filter{min-width:185px;border:1px solid var(--line);background:#f8fbfb;padding:12px 13px;border-radius:10px;color:#4e626b;font-size:12px;font-weight:700}
+.category-filter:focus-visible,.filter-btn:focus-visible,.search-box input:focus-visible{outline:3px solid #50a99f;outline-offset:2px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:36px 0 17px;gap:12px}
+.section-head h2{font:800 22px Manrope}
+.section-head p{font-size:12px;color:var(--muted);margin-top:5px}
+.result-count{font-size:12px;color:var(--muted)}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.topic-card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;text-align:left;transition:.2s;min-height:165px;display:flex;flex-direction:column;position:relative;overflow:hidden;color:var(--ink);width:100%}
+.topic-card:hover{transform:translateY(-4px);border-color:#9bd4cb;box-shadow:var(--shadow)}
+.topic-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px;margin-bottom:15px}
+.topic-card h3{font:700 15px Manrope!important;color:#172b35!important;margin-bottom:7px;display:block!important;visibility:visible!important;opacity:1!important}
+.topic-card p{font-size:12px;line-height:1.55;color:var(--muted);flex:1}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:11px;color:var(--primary);font-weight:700}
+.card-arrow{font-size:17px}
+.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);background:white;border:1px solid var(--line);border-radius:15px}
+.disclaimer{margin-top:30px;padding:18px 20px;border:1px solid #f0dfb6;background:#fffaf0;border-radius:13px;display:flex;gap:13px;align-items:flex-start}
+.disclaimer strong{display:block;font-size:13px;margin-bottom:5px;color:#785c20}
+.disclaimer p{font-size:12px;line-height:1.65;color:#806f4d}
+.footer{text-align:center;padding:25px;color:#84939a;font-size:12px;border-top:1px solid var(--line);background:white}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(9,28,35,.66);z-index:50;padding:22px;overflow-y:auto;backdrop-filter:blur(5px)}
+.modal-backdrop.open{display:flex;align-items:flex-start;justify-content:center}
+.learning-modal{width:min(1100px,100%);background:#f7f9fa;border-radius:19px;overflow:hidden;margin:auto;box-shadow:0 25px 90px #0003;animation:appear .22s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{background:linear-gradient(110deg,#064e50,#087f78);color:white;padding:25px 30px;position:relative}
+.modal-head .eyebrow{margin-bottom:8px}
+.modal-head h2{font:800 27px Manrope;margin-bottom:8px}
+.modal-head p{color:#d5efea;font-size:13px;line-height:1.7;max-width:760px}
+.close-modal{position:absolute;right:20px;top:20px;width:38px;height:38px;border:1px solid #ffffff55;border-radius:11px;background:#ffffff18;color:white;font-size:22px}
+
+.modal-layout{display:grid;grid-template-columns:225px 1fr;min-height:570px}
+.side-nav{background:white;border-right:1px solid var(--line);padding:17px 12px}
+.side-label{font-size:10px;color:#9aa7ad;font-weight:800;letter-spacing:1.3px;padding:8px 10px 12px}
+.tab-btn{width:100%;border:0;background:transparent;padding:11px 10px;text-align:left;border-radius:9px;font-size:12px;color:#63747c;font-weight:600;display:flex;gap:9px;align-items:center;margin-bottom:3px}
+.tab-btn:hover{background:#f1f7f6;color:var(--primary)}
+.tab-btn.active{background:var(--mint);color:var(--primary);font-weight:800}
+.tab-symbol{width:19px;text-align:center;font-size:15px}
+.modal-content{padding:27px 30px;min-width:0}
+.content-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.content-top small{color:var(--muted);font-size:11px}
+.content-section h3{font:800 20px Manrope;margin-bottom:10px}
+.content-section .lead{font-size:14px;line-height:1.8;color:#566a73;margin-bottom:22px}
+.info-block{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:13px}
+.info-block h4{font:700 13px Manrope;margin-bottom:9px}
+.info-block p,.info-block li{font-size:12px;color:#63747c;line-height:1.8}
+.info-block ul{padding-left:18px}
+.info-block li{margin:5px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.note{padding:13px 15px;background:#eef7f5;border-left:3px solid var(--primary);border-radius:8px;font-size:12px;color:#49645f;line-height:1.8;margin:15px 0}
+.warning{background:#fff5f3;border-left-color:#cf6559;color:#85534d}
+.fact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fact{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact .tag{font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:8px;display:inline-block}
+.fact.myth .tag{color:#c05b50}.fact.truth .tag{color:var(--primary)}
+.fact p{font-size:12px;line-height:1.7;color:#596d75}
+.quiz-question{font-size:15px;font-weight:700;line-height:1.6;margin:12px 0}
+.quiz-option{display:block;width:100%;text-align:left;padding:13px 14px;background:white;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:12px;color:#52666e}
+.quiz-option:hover{border-color:var(--primary)}
+.quiz-option.correct{background:#eaf7f0;border-color:#6bb88c;color:#246b45}
+.quiz-option.wrong{background:#fff1ef;border-color:#d98a80;color:#9a4038}
+.quiz-feedback{font-size:12px;line-height:1.7;padding:12px;border-radius:9px;margin-top:12px;display:none}
+.quiz-feedback.show{display:block;background:#eef7f5;color:#42645e}
+.faq-item{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;overflow:hidden}
+.faq-q{width:100%;background:white;border:0;text-align:left;padding:15px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.faq-a{display:none;padding:0 15px 15px;font-size:12px;line-height:1.8;color:#667780}
+.faq-item.open .faq-a{display:block}
+.source-link{display:block;padding:12px 14px;background:white;border:1px solid var(--line);border-radius:9px;margin:8px 0;font-size:12px}
+.source-link span{display:block;color:#839198;font-size:10px;margin-top:4px}
+.video-card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:13px}
+.video-card h4{font:700 14px Manrope;margin-bottom:7px}
+.video-card p{font-size:12px;line-height:1.7;color:#71818a;margin-bottom:12px}
+.video-link{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:white;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;border:0}
+.video-link:hover{background:var(--dark)}
+.video-note{font-size:11px;color:#71818a;margin-top:15px;line-height:1.7}
+.progress-wrap{height:7px;background:#e9eff0;border-radius:20px;margin:12px 0 18px;overflow:hidden}
+.progress-bar{height:100%;background:var(--primary);width:0;transition:.3s}
+.quiz-result{font-size:12px;font-weight:700;color:var(--primary);margin-top:10px}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;padding:13px 25px;border-top:1px solid var(--line);background:white;font-size:10px;color:#8b999e}
+@media(max-width:900px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .topbar{padding:0 18px}.hero{padding:40px 22px 55px}.main{padding:0 13px}
+ .search-panel{flex-direction:column;align-items:stretch}.filter-btn,.category-filter{width:100%}
+ .topic-grid{grid-template-columns:1fr;gap:10px}
+ .topic-card{padding:14px;min-height:155px}.topic-card h3{font-size:13px}
+ .modal-backdrop{padding:7px}.learning-modal{border-radius:13px}
+ .modal-head{padding:22px 18px}.modal-head h2{font-size:22px}
+ .modal-layout{grid-template-columns:1fr}
+ .side-nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px;gap:5px}
+ .side-label{display:none}.tab-btn{width:auto;white-space:nowrap;padding:10px;font-size:11px}
+ .tab-symbol{display:none}.modal-content{padding:20px 15px}
+ .two-col,.fact-row{grid-template-columns:1fr}
+ .modal-footer{padding:12px;gap:10px}
+}
+@media(max-width:380px){.topic-grid{grid-template-columns:1fr}}
+/* Focused, readable learning dialog */
+.learning-modal{max-height:calc(100vh - 36px);display:flex;flex-direction:column}
+.modal-head{flex:0 0 auto}
+.modal-layout{min-height:0;flex:1;overflow:hidden}
+.side-nav{max-height:calc(100vh - 250px);overflow-y:auto}
+.modal-content{max-height:calc(100vh - 250px);overflow-y:auto;scroll-behavior:smooth}
+
+.source-citation-strip{margin-top:18px;padding:12px 14px;border:1px solid #d9e9e6;border-radius:10px;background:#f0f8f6;color:#536b68;font-size:11px;line-height:1.7}
+.source-citation-strip a{color:var(--dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.learning-path{margin:18px 0;padding:19px;border:1px solid #dbeae7;border-radius:14px;background:linear-gradient(120deg,#f3faf8,#fff)}
+.learning-path h4{font:800 14px Manrope;margin-bottom:5px;color:#17434a}
+.learning-path>p{font-size:12px;line-height:1.6;color:#60737a}
+.learning-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.learning-step{padding:11px;border:1px solid #e2ece9;border-radius:10px;background:#fff}
+.learning-step b{display:block;font-size:10px;color:var(--primary);margin-bottom:5px}
+.learning-step span{font-size:11px;line-height:1.45;color:#4d626a}
+.learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.module-jump{border:1px solid #c7e1dc;border-radius:8px;padding:9px 12px;background:#fff;color:var(--dark);font-size:11px;font-weight:800}
+.module-jump:hover{background:#e8f7f4}
+.symptom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.symptom-chip{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid #e3ecee;border-radius:10px;background:#fff;font-size:12px;line-height:1.5;color:#435b64}
+.symptom-chip i{color:var(--primary);font-style:normal;font-weight:800}
+.topic-card[data-id="diabetes"]{border-color:#b8dcd5;background:linear-gradient(155deg,#fff 55%,#f0faf7)}
+.topic-card[data-id="diabetes"]:hover{border-color:#73bcae;box-shadow:0 16px 32px rgba(11,105,94,.15)}
+.topic-card[data-id="diabetes"] .topic-icon{background:#dcf3ee;color:#086b62}
+.topic-card[data-id="diabetes"] .card-bottom span:first-child{color:#08766d}
+.topic-featured{position:absolute;right:12px;top:13px;padding:5px 7px;border-radius:20px;background:#e4f5f0;color:#08766d;font-size:8px;font-weight:800;letter-spacing:.5px}
+.topic-card[data-id="diabetes"] .topic-icon{margin-top:12px}
+.module-jump{font-family:inherit;cursor:pointer}
+.module-jump:focus-visible,.tab-btn:focus-visible,.topic-card:focus-visible{outline:3px solid #54aaa0;outline-offset:2px}
+@media(max-width:650px){
+ .learning-modal{max-height:calc(100dvh - 14px)}
+ .modal-layout{display:grid;grid-template-columns:1fr;overflow:hidden}
+ .side-nav{max-height:62px;overflow-x:auto;overflow-y:hidden}
+ .modal-content{max-height:calc(100dvh - 290px);padding:18px 15px}
+ .learning-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .symptom-grid{grid-template-columns:1fr}
+}
+/* Main-site type scale and calmer learning-module layout. */
+body{font-family:"DM Sans",sans-serif;color:#243f50;background:#f5f9fc}
+h1,h2,h3,h4,.brand strong{font-family:"Manrope",sans-serif}
+.topbar{height:72px;padding:0 clamp(18px,5vw,76px);border-color:#dfe9ee;box-shadow:0 3px 14px rgba(23,59,77,.045)}
+.brand{font-size:20px;color:#123e50}
+.brand-mark{background:#087da0;border-radius:12px}
+.top-link{padding:9px 12px;border-radius:9px;background:#f1f7f8;color:#176477}
+.hero{background:linear-gradient(112deg,#164b5d,#17677b 66%,#318495);padding:53px 6% 69px}
+.hero h1{max-width:760px;font-size:clamp(31px,3.5vw,43px);letter-spacing:-.035em}
+.hero p{font-size:15px;line-height:1.8;color:#e7f2f4}
+.hero-meta{gap:9px 12px}
+.hero-meta span{padding:7px 10px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff12}
+.search-panel{flex-wrap:wrap;border-color:#dce8ec;border-radius:15px;padding:15px;gap:9px;box-shadow:0 12px 28px rgba(20,66,87,.08)}
+.search-box{min-width:min(100%,280px)}
+.search-box input{min-height:46px;background:#fff;border-color:#dce7eb;color:#243f50}
+.search-box input::placeholder{color:#748895;opacity:1}
+.result-count{font-variant-numeric:tabular-nums}
+.topic-type{display:inline-flex;align-items:center;gap:5px;margin:8px 0 0;padding:5px 8px;border-radius:20px;background:#eef5f8;color:#426273;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.topic-card[data-category="Symptom"] .topic-type{background:#fff4e9;color:#9a5a20}
+.overview-signs{margin:16px 0;padding:18px;border:1px solid #dbe9e9;border-radius:14px;background:linear-gradient(135deg,#f1f8f8,#fff)}
+.overview-signs h4{margin:0 0 6px;font:800 14px Manrope,sans-serif;color:#17434a}
+.overview-signs>p{margin:0;color:#60737a;font-size:12px;line-height:1.65}
+.overview-signs .symptom-grid{margin:12px 0}
+.overview-signs .module-jump{margin-top:3px}
+.video-player{position:relative;aspect-ratio:16/9;margin:10px 0 16px;overflow:hidden;border-radius:12px;background:#102b37}
+.video-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.filter-btn,.category-filter{min-height:44px;padding:10px 14px;font-family:"DM Sans",sans-serif;font-size:12px}
+.section-head h2{font-size:23px;color:#163f50;letter-spacing:-.02em}
+.section-head p{font-size:13px;color:#5c7380}
+.result-count{font-size:12px;font-weight:700;color:#176477}
+.topic-card{min-height:185px;padding:19px;border-color:#dce8ec;border-radius:15px;box-shadow:0 5px 16px rgba(23,59,77,.045)}
+.topic-card:hover{transform:translateY(-4px);border-color:#a8d4dc;box-shadow:0 14px 26px rgba(23,59,77,.11)}
+.topic-card h3{font:700 16px/1.35 "Manrope",sans-serif!important;color:#173e4f!important}
+.topic-card p{font-size:13px;line-height:1.65;color:#526c79}
+.card-bottom{font-size:10px;letter-spacing:.035em;color:#08758c}
+.topic-featured{font-size:9px}
+.learning-modal{font-family:"DM Sans",sans-serif;border:1px solid #dce8ec;border-radius:17px}
+.modal-head{background:linear-gradient(112deg,#164b5d,#17677b);padding:24px 28px}
+.modal-head h2{font-size:25px;letter-spacing:-.02em}
+.modal-head p{font-size:14px;line-height:1.75}
+
+.side-nav{padding:17px 11px}
+.side-label{color:#687f89;font-size:10px;letter-spacing:.08em}
+.tab-btn{padding:11px 10px;font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.35;color:#4e6875}
+.tab-btn.active{background:#e8f5f5;color:#126e77}
+.modal-content{padding:25px 28px}
+.content-top small{font-size:11px;font-weight:800;letter-spacing:.08em;color:#54717e}
+.content-section h3{font:800 21px/1.3 "Manrope",sans-serif;color:#163f50;letter-spacing:-.02em}
+.content-section .lead{font-size:14px;line-height:1.8;color:#506b78}
+.info-block{border-color:#e0e9ed;border-radius:12px;padding:17px}
+.info-block h4{font:700 14px/1.4 "Manrope",sans-serif;color:#214657}
+.info-block p,.info-block li{font-size:13px;line-height:1.75;color:#4e6875}
+.note,.fact p,.faq-a{font-size:13px;line-height:1.75}
+.fact-row{gap:10px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.video-card{margin:0;padding:17px;border-color:#dce8ec;border-radius:13px;box-shadow:0 4px 13px rgba(23,59,77,.04)}
+.video-index{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;color:#08758c;font-size:10px;font-weight:800;letter-spacing:.06em}
+.video-index i{font-size:15px}
+.video-card h4{font:700 15px/1.4 "Manrope",sans-serif;color:#173f50}
+.video-card p{font-size:12px;line-height:1.65;color:#526c79}
+.video-link{min-height:39px;padding:9px 12px;border-radius:8px;background:#087b91;font-family:"DM Sans",sans-serif;font-size:12px}
+.video-note{font-size:11px;line-height:1.65;color:#607783}
+.module-jump{font-family:"DM Sans",sans-serif;font-size:12px}
+.source-citation-strip{font-size:12px;line-height:1.7}
+@media(max-width:780px){.search-box{flex-basis:100%}.video-grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .topbar{height:64px}.brand{font-size:18px}.hero-meta{font-size:11px}
+ .section-head h2{font-size:21px}.topic-card{min-height:170px}
+ .modal-head h2{font-size:21px}.modal-head p{font-size:13px}
+ .content-section h3{font-size:19px}.content-section .lead{font-size:13px}
+ .video-grid{grid-template-columns:1fr}
+}
+.guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 4px}.guide-actions a,.guide-actions button{background:#fff;color:#075e59}.topic-grid .topic-card>button.topic-open{appearance:none;-webkit-appearance:none;display:flex;width:100%;height:100%;min-height:0;flex:1;flex-direction:column;align-items:stretch;margin:0;padding:0;border:0!important;border-radius:0;background-color:transparent!important;box-shadow:none!important;color:inherit;font:inherit;text-align:left;cursor:pointer}.topic-open:focus-visible,.card-arrow:focus-visible{outline:3px solid #54aaa0;outline-offset:2px}.topic-card{cursor:default}.card-bottom{display:flex;align-items:center;gap:8px}.card-arrow{border:0;background:transparent;color:#08766d;font-weight:800;cursor:pointer;font-size:17px}.card-bottom>span:first-child{margin-right:auto}@media print{.topbar,.search-panel,.topic-grid,.site-footer-compact,.guide-actions,.side-nav,.modal-head .close-modal{display:none!important}.modal-backdrop{position:static!important;background:white!important;padding:0!important}.learning-modal{width:100%!important;height:auto!important;max-height:none!important;box-shadow:none!important}.modal-layout{display:block!important;overflow:visible!important}.modal-content{overflow:visible!important}.modal-footer{display:block!important}}
+
+/* Quick guides: short first read, with full modules available on demand. */
+.guide-quick-wrap{max-width:980px;margin:0 auto 24px}.guide-quick-heading{padding:4px 0 16px}.guide-kicker{display:inline-flex;padding:6px 10px;border-radius:30px;background:#e8f6f3;color:#08766d;font-size:10px;font-weight:800;letter-spacing:.08em}.guide-quick-heading h3{margin:13px 0 6px!important;font-size:clamp(20px,2.2vw,26px)!important;line-height:1.3!important}.guide-quick-heading p{max-width:700px;margin:0;color:#526c79;font-size:15px;line-height:1.75}.guide-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.guide-quick-card{min-width:0;padding:17px;border:1px solid #dce9ed;border-radius:15px;background:#fff;box-shadow:0 7px 18px rgba(23,59,77,.045)}.guide-quick-card p,.guide-quick-card li{color:#405c68;font-size:14px;line-height:1.7}.guide-quick-card p{margin:11px 0 0}.guide-quick-card ul{margin:10px 0 0;padding-left:18px}.guide-quick-card li+li{margin-top:6px}.guide-understand{border-top:4px solid #218b83}.guide-notice{border-top:4px solid #d19a48}.guide-care{border-top:4px solid #4587bd}.guide-step{font-size:10px;font-weight:800;letter-spacing:.07em;color:#176477}.guide-safety-note{display:flex;gap:11px;align-items:flex-start;margin-top:13px;padding:13px 15px;border:1px solid #f0dfbd;border-radius:12px;background:#fff9ed;color:#63502e}.guide-safety-note>span{font-size:19px;color:#a16a15}.guide-safety-note p{margin:0;font-size:13px;line-height:1.65}.guide-safety-note strong{display:block;margin-bottom:2px;color:#765116}.guide-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.guide-quick-footnote{margin:12px 0 0;color:#627984;font-size:12px;line-height:1.6}
+@media(max-width:650px){.guide-quick-grid{grid-template-columns:1fr}.guide-quick-card{padding:15px}.guide-quick-heading p{font-size:14px}}
+
+</style>
+<link rel="stylesheet" href="css/polish.css">
+</head>
+
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">✚</div>HealthCare<span>+</span></div>
+ <a class="top-link" href="index.html">← Back to Dashboard</a>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">HEALTHCARE+ KNOWLEDGE CENTRE</div>
+  <h1>Understand Your Health.<br>Make Informed Decisions.</h1>
+  <p>Explore educational information about common diseases and symptoms. Understand possible causes, risk factors, symptoms, prevention, care awareness and when professional medical help may be needed.</p>
+  <div class="hero-meta">
+   <span id="totalTopicCount">✦ 30 Learning Topics</span>
+   <span>▤ Detailed Learning Guides</span>
+   <span>▶ Video Learning</span>
+   <span>✓ Interactive Knowledge Quiz</span>
+  </div>
+ </div>
+</section>
+
+<main class="main">
+ <div class="search-panel">
+  <div class="search-box">
+   <span class="search-icon">⌕</span>
+   <input type="search" id="searchInput" placeholder="Try diabetes, fever, cough, rash or a symptom..." aria-label="Search diseases, symptoms or health topics">
+  </div>
+  <button class="filter-btn active" data-filter="All">All Topics</button>
+  <button class="filter-btn" data-filter="Disease">Diseases</button>
+  <button class="filter-btn" data-filter="Symptom">Symptoms</button>
+  <select class="category-filter" id="categoryFilter" aria-label="Filter health topics by category">
+   <option value="All">All categories</option>
+   <option value="Infectious Diseases">Infectious Diseases</option>
+   <option value="Long-term Conditions">Long-term Conditions</option>
+   <option value="Symptoms">Symptoms</option>
+   <option value="Emergency Awareness">Emergency Awareness</option>
+  </select>
+ </div>
+
+ <div class="section-head">
+  <div><h2>Explore Health Topics</h2><p>Select a topic to open its complete learning guide.</p></div>
+  <span class="result-count" id="resultCount" aria-live="polite">30 topics</span>
+ </div>
+
+ <div class="topic-grid" id="topicGrid"></div>
+
+ <div class="disclaimer">
+  <div style="font-size:21px">ⓘ</div>
+  <div>
+   <strong>Important Medical Information Notice</strong>
+   <p>This prototype provides general health education only. It does not diagnose conditions or replace advice from a qualified healthcare professional. Content must be reviewed by qualified medical professionals before being labelled medically verified. If someone may be experiencing an emergency, contact emergency services immediately.</p>
+  </div>
+ </div>
+</main>
+
+<footer class="site-footer-compact">
+ <a class="footer-brand" href="index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>HealthCare+</strong></a>
+ <nav class="footer-links" aria-label="Quick links"><a href="index.html">Home</a><a href="index.html#health-awareness">Health Awareness</a><a href="medical-camps.html">Medical Camps</a></nav>
+ <span class="footer-copyright">© 2026 HealthCare+. Educational prototype.</span>
+</footer>
+
+<div class="modal-backdrop" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="learning-modal">
+  <div class="modal-head">
+   <button class="close-modal" id="closeModal" aria-label="Close learning guide">×</button>
+   <div class="eyebrow">HEALTH LEARNING GUIDE</div>
+   <h2 id="modalTitle">Topic title</h2>
+   <p id="modalDescription"></p>
+   <div class="guide-actions"><button class="module-jump" id="printGuide" type="button">Print / Save PDF</button></div>
+  </div>
+  <div class="modal-layout">
+   <nav class="side-nav" id="sideNav"><div class="side-label">LEARNING MODULES</div></nav>
+   <section class="modal-content">
+    <div class="content-top">
+     <small id="sectionCounter">MODULE 01</small>
+    </div>
+    <div id="sectionContent" class="content-section"></div>
+   </section>
+  </div>
+  <div class="modal-footer">
+   <span>General education · Not a diagnosis or treatment recommendation</span>
+   <span>HealthCare+</span>
+  </div>
+ </div>
+</div>
+
+<script src="data/health-topics.js"></script>
+<script>
+const topics=Array.isArray(window.healthTopicsData)?window.healthTopicsData:[];
+const sourceCatalog={
+ diabetes:[{label:"NCDC · Diabetes Mellitus FAQs · Government of India",url:"https://ncdc.mohfw.gov.in/uploads/pdf/Diabetes%20Mellitus%20English%20FAQs.pdf"},{label:"WHO · Diabetes fact sheet",url:"https://www.who.int/en/news-room/fact-sheets/detail/diabetes"}],
+ hypertension:[{label:"MoHFW · ASHA module on non-communicable diseases",url:"https://www.mohfw.gov.in/sites/default/files/Module%20for%20ASHA%20on%20Non-communicable%20Diseases.pdf"},{label:"WHO · Hypertension",url:"https://www.who.int/news-room/fact-sheets/detail/hypertension"}],
+ asthma:[{label:"WHO · Asthma fact sheet",url:"https://www.who.int/en/news-room/fact-sheets/detail/asthma"}],
+ tuberculosis:[{label:"WHO · Tuberculosis fact sheet",url:"https://www.who.int/en/news-room/fact-sheets/detail/tuberculosis/"}],
+ dengue:[{label:"WHO · Dengue and severe dengue",url:"https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"},{label:"NCDC · Public health information · Government of India",url:"https://ncdc.mohfw.gov.in/includes/Health_Information/generalpublic.php"}],
+ malaria:[{label:"WHO · Malaria fact sheet",url:"https://www.who.int/news-room/fact-sheets/detail/malaria"}],
+ "heart-disease":[{label:"WHO · Cardiovascular diseases",url:"https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"}],
+ anemia:[{label:"WHO · Anaemia fact sheet",url:"https://www.who.int/news-room/fact-sheets/detail/anaemia"}],
+ arthritis:[{label:"WHO · Osteoarthritis",url:"https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"}],
+ "kidney-disease":[{label:"NHS · Chronic kidney disease",url:"https://www.nhs.uk/conditions/kidney-disease/"}],
+ fever:[{label:"NHS · High temperature (fever) in adults",url:"https://www.nhs.uk/conditions/fever-in-adults/"}],
+ headache:[{label:"WHO · Headache disorders",url:"https://www.who.int/news-room/fact-sheets/detail/headache-disorders"}],
+ cough:[{label:"NHS · Cough",url:"https://www.nhs.uk/symptoms/cough/"}],
+ fatigue:[{label:"NHS · Tiredness and fatigue",url:"https://www.nhs.uk/symptoms/tiredness-and-fatigue/"}],
+ "stomach-pain":[{label:"NHS · Stomach ache",url:"https://www.nhs.uk/conditions/stomach-ache/"}],
+ "breathing-difficulty":[{label:"NHS · Shortness of breath",url:"https://www.nhs.uk/symptoms/shortness-of-breath/"}],
+ vomiting:[{label:"NHS · Vomiting in adults and children",url:"https://www.nhs.uk/conditions/vomiting-in-adults/"}],
+ diarrhea:[{label:"WHO · Diarrhoeal disease",url:"https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"}],
+ dizziness:[{label:"NHS · Dizziness",url:"https://www.nhs.uk/conditions/dizziness/"}],
+ "chest-pain":[{label:"NHS · Chest pain",url:"https://www.nhs.uk/symptoms/chest-pain/"}],
+ "skin-rash":[{label:"NHS · Rashes",url:"https://www.nhs.uk/conditions/rashes-babies-and-children/"}],
+ "joint-pain":[{label:"NHS · Joint pain",url:"https://www.nhs.uk/conditions/joint-pain/"}]
+};
+const infectiousIds=new Set(["tuberculosis","dengue","malaria","typhoid","cholera","chikungunya","hepatitis-a"]);
+const emergencyIds=new Set(["stroke","chest-pain","breathing-difficulty"]);
+topics.forEach(topic=>{
+ topic.group=infectiousIds.has(topic.id)?"Infectious Diseases":emergencyIds.has(topic.id)?"Emergency Awareness":topic.category==="Symptom"?"Symptoms":"Long-term Conditions";
+ if(!topic.sources)topic.sources=sourceCatalog[topic.id]||[{label:"NCDC · Public health information · Government of India",url:"https://ncdc.mohfw.gov.in/includes/Health_Information/generalpublic.php"},{label:"WHO · Health topics",url:"https://www.who.int/health-topics/"}];
+ topic.reviewStatus=topic.reviewedBy&&topic.lastReviewed?"Reviewed by a qualified clinician":"Pending qualified medical review";
+ topic.lastReviewed=topic.lastReviewed||"Not yet reviewed by a clinician";
+});
+
+const modules=[
+["overview","▤","Overview"],
+["causes","⌁","Causes and risk"],
+["signs","♡","Signs to notice"],
+["care","✚","Prevention and care"],
+["warning","⚠","When to get help"],
+["myths","◇","Myths vs Facts"],
+["videos","▶","Topic videos"],
+["quiz","✓","Quick review"],
+["faqs","?","Common questions"],
+["sources","↗","Sources & Review"]
+];
+
+let activeTopic=null,activeModule="overview",currentFilter="All",quizIndex=0,quizScore=0,quizAnswered=false;
+function guideLanguage(){return ["mr","hi"].includes(document.documentElement.lang)?document.documentElement.lang:"en";}
+function topicTitle(topic){return topic?.["name"+guideLanguage().toUpperCase()]||topic?.name||"Health topic";}
+function topicShort(topic){return topic?.["short"+guideLanguage().toUpperCase()]||topic?.short||"";}
+
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+const $=id=>document.getElementById(id);
+const grid=document.getElementById("topicGrid");
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const modal=document.getElementById("topicModal");
+const sectionContent=document.getElementById("sectionContent");
+const sideNav=document.getElementById("sideNav");
+
+function topicSearchText(topic){
+ const flatten=value=>Array.isArray(value)?value.map(flatten).join(" "):value&&typeof value==="object"?Object.values(value).map(flatten).join(" "):String(value??"");
+ const kind=topic.category==="Symptom"?"symptom symptoms signs symptom guide":"disease condition illness health guide";
+ return (flatten(topic)+" "+[...(topic.searchTermsMr||[]),...(topic.searchTermsHi||[])].join(" ")+" "+kind).toLocaleLowerCase();
+}
+function renderCards(){
+ const query=searchInput.value.trim().toLocaleLowerCase(),group=categoryFilter.value,terms=query.split(/\s+/).filter(Boolean);
+ const filtered=topics.filter(t=>(currentFilter==="All"||t.category===currentFilter)&&(group==="All"||t.group===group)&&terms.every(term=>topicSearchText(t).includes(term)));
+ document.getElementById("resultCount").textContent="Showing "+filtered.length+" of "+topics.length+" topics";
+ if(!filtered.length){grid.innerHTML='<div class="empty">No matching topics found. Try another search.</div>';return;}
+ grid.innerHTML=filtered.map(t=>'<article class="topic-card" data-id="'+escapeHTML(t.id)+'" data-category="'+escapeHTML(t.category)+'">'+
+ '<span class="topic-featured">QUICK GUIDE</span><button class="topic-open" type="button" data-open-topic="'+escapeHTML(t.id)+'" aria-label="Open '+escapeHTML(topicTitle(t))+' learning guide">'+
+ '<div class="topic-icon">'+escapeHTML(t.icon)+'</div><h3 data-no-translate>'+escapeHTML(topicTitle(t))+'</h3><p data-no-translate>'+escapeHTML(topicShort(t))+'</p><span class="topic-type">'+(t.category==="Symptom"?"Symptom guide":"Disease guide")+'</span></button>'+
+ '<div class="card-bottom"><span>'+escapeHTML(t.group)+'</span><button class="card-arrow" type="button" data-open-topic="'+escapeHTML(t.id)+'" aria-label="Open guide">↗</button></div></article>').join("");
+}
+document.getElementById("totalTopicCount").textContent="✦ "+topics.length+" Learning Topics";
+grid.addEventListener("click",e=>{const open=e.target.closest("[data-open-topic]");if(open)openTopic(open.dataset.openTopic);});
+new MutationObserver(()=>renderCards()).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+searchInput.addEventListener("input",renderCards);
+categoryFilter.addEventListener("change",renderCards);
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ currentFilter=btn.dataset.filter;
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===btn));
+ renderCards();
+}));
+
+function openTopic(id){
+ activeTopic=topics.find(t=>t.id===id);if(!activeTopic)return;
+ activeModule="overview";
+ document.getElementById("modalTitle").textContent=topicTitle(activeTopic);
+ document.getElementById("modalTitle").setAttribute("data-no-translate","");
+ document.getElementById("modalDescription").textContent=topicShort(activeTopic);
+
+ buildNavigation();renderModule();
+ modal.classList.add("open");document.body.style.overflow="hidden";
+ document.getElementById("closeModal").focus();
+}
+function closeTopic(){
+ modal.classList.remove("open");document.body.style.overflow="";
+}
+document.getElementById("closeModal").addEventListener("click",closeTopic);
+document.getElementById("printGuide").addEventListener("click",printActiveGuide);
+modal.addEventListener("click",e=>{if(e.target===modal)closeTopic();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeTopic();});
+
+function buildNavigation(){
+ sideNav.innerHTML='<div class="side-label">LEARNING MODULES</div>';
+ modules.forEach(([id,icon,label])=>{
+   const displayLabel=label;
+  const btn=document.createElement("button");
+  btn.className="tab-btn"+(activeModule===id?" active":"");
+  btn.innerHTML=`<span class="tab-symbol">${icon}</span>${displayLabel}`;
+  btn.addEventListener("click",()=>{
+   activeModule=id;buildNavigation();renderModule();
+  });
+  sideNav.appendChild(btn);
+ });
+}
+function listBlock(title,items){
+ return `<div class="info-block"><h4>${title}</h4><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+}
+function paragraphBlock(title,text){
+ return `<div class="info-block"><h4>${title}</h4><p>${text}</p></div>`;
+}
+function renderModule(){
+ const t=activeTopic;
+ const index=modules.findIndex(m=>m[0]===activeModule)+1;
+ document.getElementById("sectionCounter").textContent=`MODULE ${String(index).padStart(2,"0")} OF ${modules.length}`;
+ const contentScroller=sectionContent.parentElement;if(contentScroller)contentScroller.scrollTop=0;
+ let html="";
+
+ if(activeModule==="overview"){
+  const quickIntro=String(t.overview||topicShort(t)).split(/[.!?](?:\s|$)/)[0],quickSigns=(t.signs||[]).slice(0,3),quickCare=(t.care||[]).slice(0,2),firstWarning=(t.warning||[])[0]||"If symptoms are severe, worsening or worrying, seek professional medical help.";
+  html=`<div class="guide-quick-wrap">
+   <div class="guide-quick-heading"><span class="guide-kicker">A QUICK, PRACTICAL GUIDE</span><h3>${escapeHTML(topicTitle(t))}: start with the essentials</h3><p>${escapeHTML(topicShort(t))}</p></div>
+   <div class="guide-quick-grid">
+    <article class="guide-quick-card guide-understand"><span class="guide-step">01 · UNDERSTAND</span><p>${escapeHTML(quickIntro)}</p></article>
+    <article class="guide-quick-card guide-notice"><span class="guide-step">02 · WHAT TO NOTICE</span><ul>${quickSigns.map(item=>`<li>${escapeHTML(item)}</li>`).join("")}</ul></article>
+    <article class="guide-quick-card guide-care"><span class="guide-step">03 · USEFUL NEXT STEPS</span><ul>${quickCare.map(item=>`<li>${escapeHTML(item)}</li>`).join("")}</ul></article>
+   </div>
+   <div class="guide-safety-note"><span aria-hidden="true">ⓘ</span><p><strong>Know when to get help</strong>${escapeHTML(firstWarning)}</p></div>
+   <div class="guide-quick-actions"><button class="module-jump" data-module-jump="signs">See all signs →</button></div>
+   <p class="guide-quick-footnote">General education only. Similar symptoms can have different causes; this guide cannot diagnose a condition.</p>
+  </div>`;
+ }
+if(activeModule==="causes"){
+  html=`<h3>Causes & Risk Factors</h3>
+  <p class="lead">Possible causes and risk factors associated with ${t.name.toLowerCase()}. These factors do not confirm that a person has a condition. More than one factor may be involved.</p>
+  ${listBlock("Possible causes and associated factors",t.causes)}
+   <div class="note"><strong>Remember:</strong> A risk factor can raise the chance of a condition; it does not confirm a diagnosis.</div>`;
+ }
+ if(activeModule==="signs"){
+  html=t.id==="diabetes"?`<h3>Common diabetes signs</h3>
+  <p class="lead">Symptoms can differ from person to person. Type 2 diabetes may develop gradually, and some people have no noticeable symptoms.</p>
+  <div class="symptom-grid">${t.signs.map(sign=>`<div class="symptom-chip"><i>✓</i><span>${sign}</span></div>`).join("")}</div>
+   <div class="info-block"><h4>Symptoms are clues, not a diagnosis</h4><p>Other conditions can cause similar symptoms. A healthcare professional can advise whether testing is needed.</p></div>
+  <div class="note"><strong>Useful next step:</strong> If you notice persistent changes or are worried about your risk, contact a health centre or clinician. Write down what changed and when it began.</div>`:`<h3>Symptoms & Common Signs</h3>
+  <p class="lead">People may experience different symptoms. Not everyone will have all the signs listed here. Some conditions can also be present without noticeable symptoms.</p>
+  ${listBlock("Commonly reported signs",t.signs)}
+   <div class="note"><strong>Helpful:</strong> Note when symptoms began and how they have changed. Similar symptoms can have different causes.</div>`;
+ }
+ if(activeModule==="care"){
+  html=t.id==="diabetes"?`<h3>Testing, prevention &amp; ongoing care</h3>
+  <p class="lead">The right next step depends on your symptoms, health history and situation. A clinician can help decide what testing or care is appropriate.</p>
+  <div class="info-block"><h4>If you are concerned about symptoms</h4><ul><li>Ask a qualified healthcare professional whether a blood test is appropriate.</li><li>Symptoms alone or a home glucose-meter reading cannot confirm a diagnosis.</li><li>Write down what changed, when it started and any questions you want to ask.</li></ul></div>
+  <div class="info-block"><h4>If you have been diagnosed</h4><ul><li>Follow the care plan agreed with your healthcare team.</li><li>Attend the check-ups and monitoring recommended for you.</li><li>Regular movement and balanced meals can support health; choose steps that fit your situation.</li><li>Do not stop or change medicines without advice from your clinician.</li></ul></div>
+  <div class="note"><strong>Remember:</strong> A family history or another risk factor does not confirm diabetes. A healthcare professional interprets tests alongside your health history.</div>`:`<h3>Prevention & Care Awareness</h3>
+  <p class="lead">General health-awareness points related to ${t.name.toLowerCase()}. Individual care depends on the person's condition, medical history and professional assessment.</p>
+  ${listBlock("Helpful awareness and prevention points",t.care)}
+   <div class="note">Write down your questions and medicines before an appointment. Discuss personal care decisions with a qualified healthcare professional.</div>
+  `;
+ }
+ if(activeModule==="warning"){
+  html=`<h3>Warning Signs — When to Seek Help</h3>
+  <p class="lead">Some symptoms may indicate a serious problem and need urgent medical attention. The list below is educational and is not exhaustive.</p>
+  ${listBlock("Warning signs associated with this topic",t.warning)}
+  <div class="info-block"><h4>General emergency warning signs</h4><ul>
+   <li>Severe difficulty breathing or blue/grey lips.</li>
+   <li>Chest pain or pressure with other concerning symptoms.</li>
+   <li>Sudden weakness, facial drooping or difficulty speaking.</li>
+   <li>Loss of consciousness, collapse or severe confusion.</li>
+   <li>Severe bleeding or a rapidly worsening condition.</li>
+  </ul></div>
+  <div class="note warning"><strong>Emergency reminder:</strong> If someone may be experiencing a medical emergency, contact local emergency services immediately. In India, call 112. Do not wait for an online answer or quiz result.</div>`;
+ }
+ if(activeModule==="myths"){
+  html=`<h3>Myths vs Facts</h3>
+  <p class="lead">Misleading health information can cause confusion and delay appropriate care. Read each myth and the corresponding fact.</p>
+  ${t.myths.map((m,i)=>`<div class="fact-row"><div class="fact myth"><span class="tag">✕ COMMON MYTH ${i+1}</span><p>${m[0]}</p></div><div class="fact truth"><span class="tag">✓ FACT</span><p>${m[1]}</p></div></div>`).join("")}
+  <div class="note">Before sharing health claims online, check whether they are supported by reliable health organisations or qualified professionals. A popular post or video is not automatically medically accurate.</div>`;
+ }
+ if(activeModule==="videos"){
+  const providers=[
+   ["WHO","World Health Organization"],
+   ["MoHFW India","Ministry of Health and Family Welfare India"],
+   ["National Health Mission","National Health Mission India"],
+   ["NCDC India","National Centre for Disease Control India"]
+  ];
+  const featured=t.id==="diabetes"?`<article class="video-card"><span class="video-index"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> WHO · FEATURED VIDEO</span><h4>Diabetes: Do you have a type?</h4><p>World Health Organization explainer about diabetes types, signs and care.</p><div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/-ObB8VALzwc?rel=0" title="World Health Organization: Diabetes — Do you have a type?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="video-link" href="https://www.youtube.com/watch?v=-ObB8VALzwc" target="_blank" rel="noopener noreferrer">Open video on YouTube ↗</a></article>`:"";
+  html=`<h3>${t.name}: official video resources</h3>
+  <p class="lead">${featured?"Watch the WHO video here, or open an official publisher’s topic results for more learning.":"Open topic-specific results from public-health publishers. Choose a video whose publisher and date are clear."}</p>
+  ${featured}
+  <div class="video-grid">${providers.map(([shortName,provider])=>{
+   const query=encodeURIComponent(`${t.name} health education ${provider}`);
+   return `<article class="video-card"><span class="video-index"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> SOURCE SEARCH</span><h4>${shortName} · ${t.name}</h4><p>Search YouTube for ${provider} videos about this topic, then confirm the channel before watching.</p><a class="video-link" href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">Open video search <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></article>`;
+  }).join("")}</div>
+  <p class="video-note">Video search results are maintained by their publishers and can change. Check the channel before watching; videos are for awareness and do not replace medical advice.</p>`;
+ }
+ if(activeModule==="quiz"){
+  quizIndex=0;quizScore=0;quizAnswered=false;
+  html=`<h3>Knowledge Check</h3>
+  <p class="lead">Answer these questions to review important points from the ${t.name} guide. Read the explanation after each answer.</p>
+  <div class="progress-wrap"><div class="progress-bar" id="quizProgress"></div></div>
+  <div class="info-block" id="quizArea"></div>
+  <div class="quiz-result" id="quizResult"></div>
+  <div class="note">This quiz is for learning and revision only. It is not a medical screening or diagnostic test.</div>`;
+ }
+ if(activeModule==="faqs"){
+  html=`<h3>Frequently Asked Questions</h3>
+  <p class="lead">Quick answers to common questions about ${t.name.toLowerCase()}.</p>
+  ${t.faqs.map((f,i)=>`<div class="faq-item"><button class="faq-q">${f[0]} <span>＋</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}`;
+ }
+ if(activeModule==="sources"){
+  html=`<h3>${t.name} · Sources and review status</h3>
+  <p class="lead">These are official public-health references for learning more. The linked pages are not a substitute for professional assessment.</p>
+  ${t.sources.map(source=>`<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}<span>Open the original public-health information ↗</span></a>`).join("")}
+   <p class="note"><strong>Review:</strong> ${t.reviewStatus}. This guide is general education, not a diagnosis or prescription. Contact a qualified healthcare professional for personal advice.</p>`;
+ }
+ sectionContent.innerHTML=html;
+ if(activeModule!=="sources"){
+  const citations=document.createElement("div");citations.className="source-citation-strip";
+  const source=t.sources[0];
+  citations.innerHTML=`Source: <a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a> · <button class="module-jump" data-module-jump="sources">View all references</button>`;
+  sectionContent.appendChild(citations);
+ }
+ sectionContent.querySelectorAll("[data-module-jump]").forEach(button=>button.addEventListener("click",()=>{activeModule=button.dataset.moduleJump;buildNavigation();renderModule();}));
+sectionContent.querySelectorAll("[data-open-topic]").forEach(button=>button.addEventListener("click",()=>openTopic(button.dataset.openTopic)));
+ if(activeModule==="quiz")setupQuiz();
+ if(activeModule==="faqs")setupFaqs();
+}
+
+function printActiveGuide(){
+ if(!activeTopic)return;
+ const t=activeTopic,popup=window.open("","_blank","width=900,height=800");
+ if(!popup){alert("Allow pop-ups to print or save this guide as PDF.");return;}
+ const section=(title,items)=>"<section><h2>"+escapeHTML(title)+"</h2><ul>"+(items||[]).map(item=>"<li>"+escapeHTML(item)+"</li>").join("")+"</ul></section>";
+
+ const refs=(t.sources||[]).map(item=>"<a href=\""+escapeHTML(item.url)+"\">"+escapeHTML(item.label)+"</a>").join(" · ");
+ popup.document.open();
+ popup.document.write("<!doctype html><html><head><meta charset=\"utf-8\"><title>"+escapeHTML(topicTitle(t))+" · HealthCare+</title><style>body{font:15px Arial,sans-serif;color:#173d4b;max-width:850px;margin:28px auto;padding:0 24px;line-height:1.55}header{border-bottom:2px solid #087f78;padding-bottom:14px}h1{font-size:28px;margin:0 0 8px}h2{font-size:18px;color:#08766d;margin-top:22px}section{break-inside:avoid}a{color:#087f78}footer{margin-top:30px;border-top:1px solid #ccd9de;padding-top:12px;font-size:12px}</style></head><body><header><small>HEALTHCARE+ EDUCATIONAL GUIDE</small><h1>"+escapeHTML(topicTitle(t))+"</h1><p>"+escapeHTML(topicShort(t))+"</p><p>"+escapeHTML(t.overview||"")+"</p></header>"+section("Causes and risk",t.causes)+section("Signs to notice",t.signs)+section("Care awareness",t.care)+section("When to get help",t.warning)+"<footer>General health education only. Not a diagnosis or treatment recommendation. Sources: "+refs+"</footer></body></html>");
+ popup.document.close();setTimeout(()=>popup.print(),250);
+}
+function setupQuiz(){
+ const area=document.getElementById("quizArea");
+ const progress=document.getElementById("quizProgress");
+ const result=document.getElementById("quizResult");
+ function showQuestion(){
+  const q=activeTopic.quiz[quizIndex];
+  progress.style.width=((quizIndex/activeTopic.quiz.length)*100)+"%";
+  area.innerHTML=`<span style="font-size:10px;color:var(--primary);font-weight:800">QUESTION ${String(quizIndex+1).padStart(2,"0")} OF ${activeTopic.quiz.length}</span>
+  <div class="quiz-question">${q[0]}</div>
+  <div id="quizOptions">${q.slice(1,4).map((option,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${option}</button>`).join("")}</div>
+  <div class="quiz-feedback" id="quizFeedback"></div>
+  <button class="video-link" id="nextQuestion" style="display:none;margin-top:14px">${quizIndex===activeTopic.quiz.length-1?"See Results":"Next Question →"}</button>`;
+  area.querySelectorAll(".quiz-option").forEach(btn=>btn.addEventListener("click",()=>{
+   if(quizAnswered)return;quizAnswered=true;
+   const chosen=Number(btn.dataset.answer),correct=q[4];
+   const options=area.querySelectorAll(".quiz-option");
+   options.forEach(o=>o.disabled=true);
+   if(chosen===correct){btn.classList.add("correct");quizScore++;}
+   else{btn.classList.add("wrong");options[correct].classList.add("correct");}
+   const feedback=document.getElementById("quizFeedback");
+   feedback.innerHTML=(chosen===correct?"<strong>Correct!</strong> ":"<strong>Not quite.</strong> ")+q[5];
+   feedback.classList.add("show");
+   document.getElementById("nextQuestion").style.display="inline-flex";
+  }));
+  document.getElementById("nextQuestion").addEventListener("click",()=>{
+   quizIndex++;quizAnswered=false;
+   if(quizIndex<activeTopic.quiz.length)showQuestion();
+   else showResults();
+  });
+ }
+ function showResults(){
+  progress.style.width="100%";
+  area.innerHTML=`<h4>Quiz Completed!</h4><p class="lead">You answered ${quizScore} out of ${activeTopic.quiz.length} questions correctly.</p>
+  <div class="note">${quizScore===activeTopic.quiz.length?"Excellent work! You answered every question correctly.":quizScore>=2?"Good effort! Review the explanations and try again.":"Keep learning. Revisit the modules and try the quiz again."}</div>
+  <button class="video-link" id="retryQuiz">↻ Try Again</button>`;
+  result.textContent="Your score: "+quizScore+"/"+activeTopic.quiz.length;
+  document.getElementById("retryQuiz").addEventListener("click",()=>{quizIndex=0;quizScore=0;quizAnswered=false;result.textContent="";showQuestion();});
+ }
+ showQuestion();
+}
+function setupFaqs(){
+ document.querySelectorAll(".faq-q").forEach(btn=>btn.addEventListener("click",()=>{
+  const item=btn.parentElement;item.classList.toggle("open");
+  btn.querySelector("span").textContent=item.classList.contains("open")?"−":"＋";
+ }));
+}
+renderCards();
+const linkedTopicId=new URLSearchParams(location.search).get("topic");
+if(linkedTopicId&&topics.some(topic=>topic.id===linkedTopicId))openTopic(linkedTopicId);
+</script>
+<script src="js/api-client.js"></script>
+<script src="js/translations-static.js"></script>
+<script src="js/language-client.js"></script>
+</body>
+</html>
+
+

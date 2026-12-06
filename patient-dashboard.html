@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | HealthCare+</title>
+  <link rel="stylesheet" href="css/patient-dashboard.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="js/api-client.js" defer></script>
+  <script src="data/health-topics.js" defer></script><script src="js/translations-static.js" defer></script><script src="js/language-client.js" defer></script><script src="js/patient-dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✚</div>
+        <div><strong>HealthCare<span>+</span></strong><small>Patient Portal</small></div>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar">P</div>
+        <div><strong id="sidebarPatientName">Patient</strong><small>Patient Account</small></div>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-label">MENU</p>
+        <button class="nav-link active" data-section="overview"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> <span>Dashboard</span></button>
+        <button class="nav-link" data-section="hospitals"><i class="fa-solid fa-hospital" aria-hidden="true"></i> <span>Find Hospitals</span></button>
+        <button class="nav-link" data-section="doctors"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> <span>Find Doctors</span></button>
+        <button class="nav-link" data-section="appointments"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span>My Appointments</span></button>
+        <button class="nav-link" data-section="queue"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> <span>Appointment Queue</span></button>
+        <button class="nav-link" data-section="records"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> <span>Medical Records</span></button>
+        <button class="nav-link" data-section="payments"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> <span>Payments</span></button>
+        <button class="nav-link" data-section="camp-registrations"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> <span>Camp Registrations</span></button>
+        <button class="nav-link" data-section="notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i> <span>Notifications</span></button>
+        <p class="nav-label account-label">ACCOUNT</p>
+        <button class="nav-link" data-section="profile"><i class="fa-regular fa-id-card" aria-hidden="true"></i> <span>Patient Profile</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="nav-link main-site-link" href="index.html"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>Main website</span></a>
+        <div class="help-box">
+          <strong>Need help?</strong>
+          <p>Contact our support team for assistance.</p>
+          <a href="mailto:support@healthcare.example">Contact Support</a>
+        </div>
+        <button class="logout-btn" id="logoutBtn">↪ <span>Logout</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <div class="topbar-title">Patient Portal</div>
+          <div class="breadcrumb">HealthCare+ / <span id="breadcrumbName">Dashboard</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" data-goto="notifications" aria-label="Notifications">♢<i></i></button>
+          <div class="top-user"><div class="avatar small-avatar">P</div><span id="topPatientName">Patient</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="page-section active" id="section-overview">
+          <div class="welcome-banner">
+            <div>
+              <p class="eyebrow">YOUR HEALTHCARE SPACE</p>
+              <h1>Welcome back, <span id="welcomeName">Patient</span>!</h1>
+              <p>Appointments, health records and trusted learning in one place.</p>
+              <div class="welcome-actions"><button class="primary-btn" data-goto="hospitals">Find a Hospital <span>→</span></button><button class="welcome-secondary" data-goto="appointments">View appointments</button></div>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><span>✚</span><small>CARE<br>MANAGEMENT</small></div>
+          </div>
+
+          <section class="emergency-help" aria-labelledby="emergencyTitle">
+            <div class="emergency-intro">
+              <p class="eyebrow">EMERGENCY HELP</p>
+              <h2 id="emergencyTitle">If it is urgent, call 112</h2>
+              <p>For an immediate medical emergency in India, call 112 first. Do not wait for an appointment or a reply in this app.</p>
+            </div>
+            <div class="emergency-actions">
+              <a class="emergency-call-link" href="tel:112"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call 112</a>
+              <a class="emergency-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=hospital+near+me" target="_blank" rel="noopener noreferrer">Find nearest hospital</a>
+            </div>
+            <div class="emergency-contacts">
+              <div><h3>Call a registered hospital or doctor</h3><p>Tap a number to call. For urgent emergencies, call 112.</p></div>
+              <div id="emergencyContacts" class="emergency-contact-list" aria-live="polite"><p class="empty-state">Loading available contact numbers…</p></div>
+            </div>
+          </section>
+
+          <div class="stats-grid">
+            <article class="stat-card is-actionable" role="button" tabindex="0" aria-label="Show upcoming appointments" data-dashboard-card="upcoming"><div class="stat-icon blue">▣</div><div><span>Upcoming Appointments</span><strong id="statUpcoming">0</strong><small class="stat-action">View details →</small></div></article>
+            <article class="stat-card is-actionable" role="button" tabindex="0" aria-label="Show completed appointments" data-dashboard-card="completed"><div class="stat-icon green">✓</div><div><span>Completed Visits</span><strong id="statCompleted">0</strong><small class="stat-action">View details →</small></div></article>
+            <article class="stat-card is-actionable" role="button" tabindex="0" aria-label="Show waiting list appointments" data-dashboard-card="waiting"><div class="stat-icon orange">◷</div><div><span>Waiting List</span><strong id="statWaiting">0</strong><small class="stat-action">View details →</small></div></article>
+            <article class="stat-card is-actionable" role="button" tabindex="0" aria-label="Show medical records" data-dashboard-card="records"><div class="stat-icon purple">▤</div><div><span>Medical Records</span><strong id="statRecords">0</strong><small class="stat-action">View details →</small></div></article>
+          </div>
+
+          <div class="learning-section">
+            <div class="section-heading">
+              <div><p class="eyebrow">HEALTH &amp; HYGIENE AWARENESS</p><h2>Useful health guides</h2><p class="section-description">Clear, relevant lessons for everyday health and hygiene.</p></div>
+              <a class="text-btn learning-all" href="medical-camps.html">View medical camps →</a>
+            </div>
+            <div class="learning-grid">
+              <a class="learning-card verified" href="verified-information.html"><span class="learning-icon">✓</span><span><strong>Diseases &amp; Symptoms</strong><small>Browse common conditions, signs and reliable sources</small><em>Open health library</em></span><b aria-hidden="true">→</b></a>
+              <a class="learning-card child" href="child-nutrition.html"><span class="learning-icon">✿</span><span><strong>Child Nutrition</strong><small>Age-aware feeding, food safety and growth</small><em>Open learning guide</em></span><b aria-hidden="true">→</b></a>
+              <a class="learning-card menstrual" href="menstrual-hygiene.html"><span class="learning-icon">✚</span><span><strong>Menstrual Hygiene</strong><small>Practical menstrual care and trusted resources</small><em>Open learning guide</em></span><b aria-hidden="true">→</b></a>
+              <a class="learning-card sanitation" href="sanitation-waste.html"><span class="learning-icon">♻</span><span><strong>Sanitation &amp; Waste Management</strong><small>Waste separation, composting and safer water</small><em>Open learning guide</em></span><b aria-hidden="true">→</b></a>
+            </div>
+            <div id="recommendedHealthGuides" class="learning-grid" aria-live="polite"></div>
+            <p class="learning-note">Learning guides provide general awareness. For personal symptoms or care decisions, speak with a qualified health professional.</p>
+          </div>
+
+          <div class="two-column">
+            <div class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR SCHEDULE</p><h2>Upcoming Appointment</h2></div><button class="text-btn" data-goto="appointments">View all →</button></div>
+              <div id="overviewAppointment" class="empty-state">No upcoming appointments yet.</div>
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">HEALTHCARE NEAR YOU</p><h2>Nearby Hospitals</h2></div><button class="text-btn" data-goto="hospitals">Explore →</button></div>
+              <div id="overviewHospitals" class="mini-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOSPITALS -->
+        <section class="page-section" id="section-hospitals">
+          <div class="page-heading"><div><p class="eyebrow">HOSPITAL DIRECTORY</p><h1>Find Hospitals</h1><p>Choose a state and district, then search hospitals by name, city or PIN code.</p></div></div>
+          <div class="search-panel">
+            <label for="areaSearch">Hospital name, city or PIN code</label>
+            <div class="search-row"><input id="areaSearch" placeholder="Example: City Care Hospital or 431601"><button class="primary-btn" id="searchHospitalsBtn">Search Hospitals</button></div>
+            <div class="hospital-filter-grid">
+              <div><label for="hospitalStateFilter">State</label><select id="hospitalStateFilter"><option value="">All States</option></select></div>
+              <div><label for="hospitalDistrictFilter">District</label><select id="hospitalDistrictFilter"><option value="">All Districts</option></select></div>
+              <div><label for="hospitalSpecialty">Specialization</label><select id="hospitalSpecialty"><option value="">All Specializations</option><option>General Medicine</option><option>Cardiology</option><option>Orthopaedics</option><option>Paediatrics</option><option>Gynaecology</option><option>Dermatology</option></select></div>
+            </div>
+          </div>
+          <div class="results-heading"><h2>Hospitals</h2><span id="hospitalResultCount">0 results</span></div>
+          <div class="hospital-grid" id="hospitalList"></div>
+        </section>
+
+        <!-- DOCTORS -->
+        <section class="page-section" id="section-doctors">
+          <div class="page-heading"><div><p class="eyebrow">DOCTOR DIRECTORY</p><h1>Find Doctors</h1><p>Choose a doctor and check available appointment slots.</p></div></div>
+          <div class="search-panel compact-search">
+            <label for="doctorHospitalFilter">Select Hospital</label>
+            <select id="doctorHospitalFilter"><option value="">All Hospitals</option></select>
+            <label for="doctorSpecialtyFilter">Specialization</label>
+            <select id="doctorSpecialtyFilter"><option value="">All Specializations</option><option>General Medicine</option><option>Cardiology</option><option>Orthopaedics</option><option>Paediatrics</option><option>Gynaecology</option><option>Dermatology</option></select>
+          </div>
+          <div class="doctor-filter-extra"><label for="doctorLanguageFilter">Language</label><select id="doctorLanguageFilter"><option value="">Any language</option><option>Marathi</option><option>Hindi</option><option>English</option></select><label for="doctorAreaFilter">Area / district</label><input id="doctorAreaFilter" type="search" placeholder="Enter an area or district"></div><div class="doctor-grid" id="doctorList"></div>
+        </section>
+
+        <!-- APPOINTMENTS -->
+        <section class="page-section" id="section-appointments">
+          <div class="page-heading"><div><p class="eyebrow">BOOKING MANAGEMENT</p><h1>My Appointments</h1><p>Track and manage your hospital visits.</p></div><button class="primary-btn" data-goto="hospitals">+ Book Appointment</button></div>
+          <div class="tabs" id="appointmentTabs">
+            <button class="tab" data-filter="all">All</button><button class="tab active" data-filter="upcoming">Upcoming</button><button class="tab" data-filter="pending">Pending</button><button class="tab" data-filter="confirmed">Confirmed</button><button class="tab" data-filter="waiting">Waiting List</button><button class="tab" data-filter="completed">Completed</button><button class="tab" data-filter="cancelled">Cancelled</button><button class="tab" data-filter="no-show">No-show</button>
+          </div>
+          <div class="panel"><div id="appointmentList" class="appointment-list"></div></div>
+        </section>
+
+        <!-- QUEUE -->
+        <section class="page-section" id="section-queue">
+          <div class="page-heading"><div><p class="eyebrow">VISIT STATUS</p><h1>Appointment Queue</h1><p>Check the token or waiting-list position attached to your booking.</p></div></div>
+          <div class="panel"><div id="queueList" class="queue-list"></div><p class="notice">Queue positions are based on booked slots in this portal. Live queue updates from hospitals are not connected.</p></div>
+        </section>
+
+        <!-- RECORDS -->
+        <section class="page-section" id="section-records">
+          <div class="page-heading"><div><p class="eyebrow">YOUR HEALTH DOCUMENTS</p><h1>Medical Records</h1><p>Access prescriptions, medical receipts and reports shared by your healthcare provider.</p></div></div>
+          <div class="notice">Your doctor’s typed prescription is saved here automatically after the visit. It is linked to the appointment and hospital; older medical documents already in your account remain available.</div>
+          <div class="record-grid" id="recordList"></div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="page-section" id="section-payments">
+          <div class="page-heading"><div><p class="eyebrow">TRANSACTION HISTORY</p><h1>Payments <span class="demo-chip">DEMO</span></h1><p>View consultation charges and payment records.</p></div></div>
+          <div class="payment-summary">
+            <div class="panel"><span>Payments verified by this website</span><strong id="totalPaid">₹0</strong></div>
+            <div class="panel"><span>Consultation fees (payment not verified)</span><strong id="pendingPaid">₹0</strong></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><h2>Payment History</h2></div><div id="paymentList"></div></div>
+          <div class="notice"><strong>DEMO — payment processing is not connected.</strong> Cash, UPI and QR are saved as payment preferences only. This website does not collect money, display hospital QR codes or verify payment. Pay directly to the hospital and never share your UPI PIN or OTP.</div>
+        </section>
+
+        <!-- CAMP REGISTRATIONS -->
+        <section class="page-section" id="section-camp-registrations">
+          <div class="page-heading"><div><p class="eyebrow">COMMUNITY HEALTH</p><h1>Camp Registrations</h1><p>See the camps you have registered for and manage your place.</p></div><a class="outline-btn" href="medical-camps.html">Find a camp →</a></div>
+          <div class="panel"><div id="patientCampRegistrations" class="record-grid"></div></div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="page-section" id="section-notifications">
+          <div class="page-heading"><div><p class="eyebrow">UPDATES</p><h1>Notifications</h1><p>Appointment and account updates.</p></div></div>
+          <div class="panel" id="notificationList"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-section" id="section-profile">
+          <div class="page-heading"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h1>Patient Profile</h1><p>Keep your contact and basic health details current for your care team.</p><strong id="profileCompleteness" class="profile-completeness" role="status"></strong></div></div>
+          <div class="panel">
+            <form id="profileForm" class="profile-form">
+              <div class="form-grid">
+                <div><label for="profileName">Full Name</label><input id="profileName" required></div>
+                <div><label for="profileEmail">Email Address</label><input id="profileEmail" type="email" readonly aria-describedby="emailHelp"><small id="emailHelp" class="note">Email is fixed to your sign-in account.</small></div>
+                <div><label for="profilePhone">Mobile Number</label><input id="profilePhone" type="tel" placeholder="Mobile number"></div>
+                <div><label for="profileCity">City / Area</label><input id="profileCity" placeholder="Your area"></div>
+                <div><label for="profileBirthDate">Date of Birth</label><input id="profileBirthDate" type="date"></div>
+                <div><label for="profileGender">Gender (optional)</label><select id="profileGender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+                <div><label for="profileBloodGroup">Blood Group (if known)</label><select id="profileBloodGroup"><option value="">Not provided</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option><option>Unknown</option><option>Prefer not to say</option></select></div>
+                <div><label for="profileEmergency">Emergency Contact</label><input id="profileEmergency" type="tel" placeholder="Optional contact number"></div>
+                <div class="full-width"><label for="profileAddress">Address</label><input id="profileAddress" placeholder="Optional address"></div>
+                <div><label for="profileAllergies">Allergies (optional)</label><textarea id="profileAllergies" rows="3" maxlength="500" placeholder="List only if you want your clinician to see"></textarea></div>
+                <div><label for="profileConditions">Existing conditions (optional)</label><textarea id="profileConditions" rows="3" maxlength="500" placeholder="For example: asthma; include only what you choose"></textarea></div>
+              </div>
+              <p class="note">Share health details only if you are comfortable. This prototype stores information in its local SQLite database; do not enter real patient details.</p>
+              <button class="primary-btn" type="submit">Save Patient Profile</button>
+            </form>
+          </div>
+          <div class="panel family-panel"><div class="panel-heading"><div><h2>My family</h2><p>Add a family member here to book an appointment for them.</p></div></div><form id="familyForm" class="form-grid"><div><label for="familyName">Name</label><input id="familyName" required maxlength="100"></div><div><label for="familyRelationship">Relationship</label><input id="familyRelationship" maxlength="50" placeholder="Parent, child, spouse"></div><div><label for="familyBirthDate">Date of birth (optional)</label><input id="familyBirthDate" type="date"></div><div><button class="primary-btn" type="submit">Add family member</button></div></form><div id="familyList" class="record-grid" aria-live="polite"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">APPOINTMENT BOOKING</p>
+      <h2>Book Your Appointment</h2>
+      <div id="bookingDoctorInfo" class="booking-doctor-info"></div>
+      <form id="bookingForm"><label for="bookingPatientFor">Appointment for</label><select id="bookingPatientFor" name="patientFor"><option value="">Myself</option></select>
+        <input type="hidden" id="bookingDoctorId">
+        <div class="form-grid">
+          <div><label for="bookingDate">Appointment Date</label><input type="date" id="bookingDate" required></div>
+          <div class="full-width"><label for="bookingSlot">Available Time Slot</label><select id="bookingSlot" required><option value="">Select date first</option></select></div>
+        </div>
+        <div id="slotAvailability" class="slot-availability"></div>
+        <div class="booking-fee"><span>Consultation Fee</span><strong id="bookingFee">₹0</strong></div>
+        <label for="paymentMethod">Payment Preference</label>
+        <select id="paymentMethod" required><option value="Cash at Hospital">Cash at Hospital</option><option value="UPI at Hospital">UPI at Hospital</option><option value="Hospital QR at Hospital">Scan Hospital QR at Hospital</option></select>
+        <p class="note" id="paymentGuidance">This saves your preferred payment method only. Pay directly to the hospital. In-app payment confirmation and QR display are not connected yet.</p>
+        <button class="primary-btn full-btn" type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <a class="emergency-button" href="tel:112" aria-label="Call emergency services on 112">Call 112</a>
+</body>
+</html>

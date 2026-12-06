@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menstrual Health & Hygiene | HealthCare+</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/footer.css">
+
+<style>
+:root {
+    --primary: #b45c83;
+    --primary-dark: #914466;
+    --light: #fbedf3;
+    --text: #40313b;
+    --muted: #81727c;
+    --border: #f0e2e9;
+    --shadow: 0 8px 28px rgba(130,65,95,.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fdf9fb;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input { font: inherit; }
+
+/* NAVBAR */
+
+.men-navbar {
+    height: 72px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.men-logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.men-logo span { color: #40313b; }
+
+.men-back {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* HERO */
+
+.men-hero {
+    width: 88%;
+    margin: 30px auto;
+    padding: 55px 45px;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#fbe8f0,#f8eff8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.men-hero-content { max-width: 650px; }
+
+.men-tag {
+    display: inline-block;
+    background: white;
+    color: var(--primary);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.men-hero h1 {
+    font-size: clamp(30px,4vw,45px);
+    line-height: 1.2;
+    color: #60364d;
+    margin-bottom: 15px;
+}
+
+.men-hero p {
+    color: #806779;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.men-hero-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.men-hero-icon { font-size: 105px; }
+
+/* SECTIONS */
+
+.men-section {
+    width: 88%;
+    margin: 55px auto;
+}
+
+.men-heading { margin-bottom: 25px; }
+
+.men-heading h2 {
+    font-size: 27px;
+    margin-bottom: 6px;
+    color: #52384a;
+}
+
+.men-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SEARCH */
+
+.men-search {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: white;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.men-search:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(180,92,131,.1);
+}
+
+/* CATEGORY CARDS */
+
+.men-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 19px;
+}
+
+.men-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.men-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #e5b6cd;
+}
+
+.men-card-icon {
+    width: 49px;
+    height: 49px;
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.men-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.men-card p {
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 42px;
+}
+
+.men-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.men-count {
+    background: #fbf0f5;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+/* TOPIC DETAILS */
+
+.men-details {
+    position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center;
+    width:100%; height:100%; margin:0; padding:22px; overflow:auto;
+    background:rgba(35, 24, 32, .50); border:0; border-radius:0;
+}
+
+.men-details.active { display:flex; }
+.men-modal-card { position:relative; width:min(850px,100%); max-height:88vh; overflow:auto; padding:28px; background:#fff; border:1px solid var(--border); border-radius:20px; box-shadow:0 24px 70px rgba(25,15,25,.24); }
+.men-modal-close { position:sticky; top:0; float:right; border:0; border-radius:9px; padding:9px 12px; background:var(--light); color:var(--primary-dark); font-weight:700; cursor:pointer; }
+.men-lesson-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+.men-lesson-tab { border:1px solid var(--border); background:#fff; color:var(--text); padding:9px 13px; border-radius:9px; font-weight:700; cursor:pointer; }
+.men-lesson-tab.active { color:#fff; border-color:var(--primary); background:var(--primary); }
+.men-lesson-panel { display:none; padding-top:4px; color:var(--text); }
+.men-lesson-panel.active { display:block; }
+.men-lesson-panel p { max-width:70ch; line-height:1.75; color:var(--muted); }
+.men-session-card { margin:12px 0; padding:16px 18px; border:1px solid var(--border); border-radius:13px; background:#fff; box-shadow:0 5px 16px rgba(39,58,76,.05); }
+.men-session-card h4 { margin:0 0 8px; color:var(--primary-dark); }
+.men-session-card ul { margin:8px 0 0; padding-left:20px; color:var(--text); line-height:1.75; }
+.men-session-note { margin-top:12px; padding:12px 14px; border-radius:10px; background:#f3f8f8; color:var(--muted); line-height:1.65; font-size:13px; }
+.men-source-link { display:block; margin:10px 0; padding:14px 16px; border:1px solid var(--border); border-radius:12px; color:var(--primary-dark); background:#fffafd; font-weight:700; }
+.men-source-link span { display:block; margin-top:5px; color:var(--muted); font-size:12px; font-weight:500; }
+
+.men-details h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.men-topic-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.men-topic {
+    padding: 14px;
+    background: #fcf5f8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* LEARNING */
+
+.men-learning-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 560px);
+    gap: 20px;
+}
+
+.men-learning-card {
+    padding: 27px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.men-learning-icon { font-size: 32px; }
+
+.men-learning-card h3 { margin: 12px 0 6px; }
+
+.men-learning-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SOURCES */
+
+.men-source-box {
+    background: #fbedf3;
+    border-radius: 17px;
+    padding: 27px;
+}
+
+.men-source-box p {
+    color: #806779;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.men-official-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.men-official-sources a{display:flex;align-items:center;min-height:58px;padding:12px 14px;border:1px solid #ead6e0;border-radius:11px;background:#fff;color:#74385f;font-size:13px;font-weight:700;line-height:1.5;text-decoration:none}.men-official-sources a:hover{border-color:#d29ab5;background:#fffafd}.men-review-note{padding:11px 13px;border:1px solid #eedfbd;border-radius:10px;background:#fff9ed;color:#685532!important;font-size:12px!important}
+
+/* DISCLAIMER */
+
+.men-disclaimer {
+    width: 88%;
+    margin: 40px auto;
+    background: #fff8e9;
+    border: 1px solid #f3e4bd;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #755c27;
+}
+
+/* FOOTER */
+
+.men-footer {
+    background: #56354b;
+    color: white;
+    padding: 25px 7%;
+    text-align: center;
+    font-size: 13px;
+}
+
+.men-no-results {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .men-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+    .men-navbar {
+        padding: 0 5%;
+        height: 62px;
+    }
+
+    .men-hero {
+        width: 92%;
+        padding: 30px 22px;
+    }
+
+    .men-hero-icon { display: none; }
+
+    .men-section {
+        width: 92%;
+        margin: 38px auto;
+    }
+
+    .men-grid,
+    .men-learning-grid,
+    .men-topic-list { grid-template-columns: 1fr; }
+
+
+    .men-heading h2 { font-size: 23px; }
+    .men-official-sources{grid-template-columns:1fr}
+}
+/* Calm floating card treatment and clearer topic-list reading */
+.men-card, .men-learning-card, .men-topic, .men-source-box {
+    box-shadow: 0 6px 18px rgba(74, 35, 56, .055);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.men-card:hover, .men-learning-card:hover, .men-topic:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(74, 35, 56, .10);
+}
+.men-topic { width:100%; text-align:left; cursor:pointer; font:inherit; font-size:14px; line-height:1.6; border-radius:12px; }
+.men-section > p, .men-hero-content p { max-width:68ch; line-height:1.75; }
+.men-topic-list { gap:14px; }
+.men-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:16px 0}
+.men-video-card{padding:14px;border:1px solid #e8dfe5;border-radius:14px;background:#fff}
+.men-video-card h4{margin:0 0 11px;color:#45354a;font-size:14px;line-height:1.45}
+.men-video-card>a{display:inline-flex;margin-top:11px;color:#7c3c65;font-size:12px;font-weight:800;text-decoration:none}
+.men-video-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#182b34}
+.men-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:640px) { .men-details { padding:10px; } .men-modal-card { max-height:92vh; padding:16px; border-radius:16px; } .men-topic-list { grid-template-columns:1fr; } }
+
+.men-overview-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}.men-overview-actions button,.men-overview-actions a{display:inline-flex;align-items:center;padding:10px 12px;border:1px solid #d8e7e9;border-radius:9px;background:#fff;color:#176477;font:700 13px/1.2 "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.men-overview-actions button:hover,.men-overview-actions a:hover{background:#edf8f7}.men-quick-note{padding:12px 14px;border-radius:10px;background:#f6f9fa;color:#516a74;font-size:13px;line-height:1.7}.men-card p{font-size:14px;line-height:1.7;color:#536572}.men-card h3{line-height:1.4}.men-modal-card p,.men-modal-card li{font-size:14px;line-height:1.75;color:#536572}
+.men-more-learning{max-width:1100px;margin:26px auto;border:1px solid #eadce4;border-radius:15px;background:#fff;overflow:hidden}.men-more-learning>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:17px 20px;list-style:none;cursor:pointer;color:#483a49}.men-more-learning>summary::-webkit-details-marker{display:none}.men-more-learning>summary::after{content:'+';color:#965474;font-size:21px;font-weight:800}.men-more-learning[open]>summary::after{content:'−'}.men-more-learning>summary span{margin-left:auto;color:#746776;font-size:12px}.men-more-learning>section{margin-top:18px}.men-more-learning>section:last-of-type{margin-bottom:18px}@media(max-width:560px){.men-more-learning>summary{align-items:flex-start;flex-wrap:wrap;padding:14px}.men-more-learning>summary span{margin-left:0}}
+
+/* Focused, readable menstrual-health page layout. */
+.men-hero, .men-section, .men-disclaimer { width: min(1160px, calc(100% - 40px)); }
+.men-hero { margin: 24px auto 38px; box-shadow: var(--shadow); }
+.men-section { margin: clamp(34px, 4vw, 50px) auto; }
+.men-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.men-card { display: flex; flex-direction: column; min-height: 205px; padding: 21px; }
+.men-card p { flex: 1; }
+.men-heading h2 { font-size: clamp(23px, 2.5vw, 30px); line-height: 1.25; }
+.men-heading p { max-width: 68ch; font-size: 15px; line-height: 1.7; }
+.men-modal-card { width: min(900px, 100%); }
+@media (max-width: 900px) { .men-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .men-hero, .men-section, .men-disclaimer { width: calc(100% - 28px); }
+  .men-hero { margin: 16px auto 30px; padding: 28px 20px; }
+  .men-section { margin: 32px auto; }
+  .men-grid { grid-template-columns: 1fr; gap: 13px; }
+  .men-card { min-height: 0; padding: 18px; }
+}
+</style>
+<link rel="stylesheet" href="css/polish.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="men-navbar">
+    <a href="index.html" class="men-logo">HealthCare<span>+</span></a>
+    <a href="index.html" class="men-back">← Back to Dashboard</a>
+</nav>
+
+<!-- HERO -->
+<section class="men-hero">
+    <div class="men-hero-content">
+        <span class="men-tag">MENSTRUAL HEALTH & HYGIENE</span>
+        <h1>Understand Your Cycle,<br>Care for Your Health.</h1>
+        <p>
+            Learn about menstruation, menstrual hygiene,
+            common symptoms, health awareness and self-care
+            through reliable educational information.
+        </p>
+        <a href="#categories" class="men-hero-btn">Explore Topics →</a>
+    </div>
+    <div class="men-hero-icon">🌸</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="men-section" id="categories">
+
+    <div class="men-heading">
+        <h2>Explore Menstrual Health</h2>
+        <p>Understand your menstrual health through simple and reliable education.</p>
+    </div>
+
+    <input
+        type="search"
+        id="menSearch"
+        class="men-search"
+        placeholder="Search menstrual health topics..."
+    >
+
+    <div class="men-grid" id="menGrid">
+
+        <div class="men-card" data-title="understanding menstruation" onclick="showTopics(0)">
+            <div class="men-card-icon">🌸</div>
+            <h3>Understanding Menstruation</h3>
+            <p>Learn what menstruation is and why it happens.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">5 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="menstrual cycle" onclick="showTopics(1)">
+            <div class="men-card-icon">📅</div>
+            <h3>Menstrual Cycle</h3>
+            <p>Understand the phases and normal cycle variations.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="period symptoms changes" onclick="showTopics(2)">
+            <div class="men-card-icon">💗</div>
+            <h3>Period Symptoms & Changes</h3>
+            <p>Understand common physical and emotional changes.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="menstrual hygiene practices" onclick="showTopics(3)">
+            <div class="men-card-icon">🧼</div>
+            <h3>Menstrual Hygiene Practices</h3>
+            <p>Learn safe and healthy menstrual hygiene habits.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="sanitary products safe usage" onclick="showTopics(4)">
+            <div class="men-card-icon">🩹</div>
+            <h3>Sanitary Products & Safe Usage</h3>
+            <p>Understand different menstrual products and their care.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="period pain management" onclick="showTopics(5)">
+            <div class="men-card-icon">🌿</div>
+            <h3>Period Pain & Management</h3>
+            <p>Learn about cramps, comfort and when to seek help.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">5 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="menstrual problems disorders" onclick="showTopics(6)">
+            <div class="men-card-icon">🩺</div>
+            <h3>Menstrual Problems & Disorders</h3>
+            <p>Understand irregular periods and common conditions.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="nutrition during menstruation" onclick="showTopics(7)">
+            <div class="men-card-icon">🥗</div>
+            <h3>Nutrition During Menstruation</h3>
+            <p>Explore balanced food, hydration and nutrient awareness.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">5 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="menstrual health lifestyle" onclick="showTopics(8)">
+            <div class="men-card-icon">🧘</div>
+            <h3>Menstrual Health & Lifestyle</h3>
+            <p>Learn about sleep, activity and emotional well-being.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">5 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="myths vs facts" onclick="showTopics(9)">
+            <div class="men-card-icon">💡</div>
+            <h3>Myths vs Facts</h3>
+            <p>Understand common menstrual health misconceptions.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="when to consult doctor" onclick="showTopics(10)">
+            <div class="men-card-icon">👩‍⚕️</div>
+            <h3>When to Consult a Doctor</h3>
+            <p>Recognize warning signs that need medical attention.</p>
+            <div class="men-card-bottom">
+                <span>Explore Topics →</span>
+                <span class="men-count">6 Topics</span>
+            </div>
+        </div>
+
+        <div class="men-card" data-title="menstrual health learning" onclick="showTopics(11)">
+            <div class="men-card-icon">📚</div>
+    </div>
+
+    <div class="men-no-results" id="menNoResults">
+        No matching categories found.
+    </div>
+
+    <!-- TOPIC DETAILS -->
+    <div class="men-details" id="menDetails" role="dialog" aria-modal="true" aria-labelledby="menDetailTitle">
+      <div class="men-modal-card">
+        <button type="button" class="men-modal-close" onclick="closeMenDetails()" aria-label="Close topics">✕ Close</button>
+        <h3 id="menDetailTitle">Topics</h3>
+        <div class="men-lesson-tabs" role="tablist" aria-label="Learning modules">
+            <button class="men-lesson-tab active" data-men-tab="overview" role="tab">Overview</button>
+            <button class="men-lesson-tab" data-men-tab="session" role="tab">Learning Session</button>
+            <button class="men-lesson-tab" data-men-tab="topics" role="tab">Topics</button>
+            <button class="men-lesson-tab" data-men-tab="sources" role="tab">Official Sources</button>
+        </div>
+        <div class="men-lesson-panel active" id="menOverview" role="tabpanel"></div>
+        <div class="men-lesson-panel" id="menSession" role="tabpanel"></div>
+        <div class="men-lesson-panel" id="menTopics" role="tabpanel"><div class="men-topic-list" id="menTopicList"></div></div>
+        <div class="men-lesson-panel" id="menSources" role="tabpanel">
+            <a class="men-source-link" href="https://www.nhm.gov.in/collections/index1.php?lang=1&amp;level=3&amp;lid=391&amp;sublinkid=1021" target="_blank" rel="noopener noreferrer">National Health Mission · Menstrual Hygiene Scheme<span>Official programme information and awareness materials ↗</span></a>
+            <a class="men-source-link" href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener">World Health Organization · Menstrual Health<span>Health, education and care guidance ↗</span></a>
+            <p>For education. A qualified healthcare professional can help with personal symptoms or concerns.</p>
+        </div>
+      </div>
+    </div>
+
+</section>
+
+<!-- VERIFIED SOURCES -->
+<section class="men-section" aria-labelledby="menstrualSourcesTitle">
+    <div class="men-source-box">
+        <span class="men-tag">OFFICIAL SOURCES · GENERAL EDUCATION</span>
+        <h2 id="menstrualSourcesTitle">Reliable menstrual-health information</h2>
+        <p>Use these public-health references to learn more. This prototype has not been independently reviewed by a clinician, and it cannot diagnose or prescribe treatment.</p>
+        <div class="men-official-sources">
+            <a href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener noreferrer">World Health Organization · Menstrual health ↗</a>
+            <a href="https://www.nhm.gov.in/collections/index1.php?lang=1&amp;level=3&amp;lid=391&amp;sublinkid=1021" target="_blank" rel="noopener noreferrer">National Health Mission · Menstrual Hygiene Scheme ↗</a>
+        </div>
+        <p class="men-review-note"><strong>Review status:</strong> Official sources linked · Independent clinical review pending.</p>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="men-disclaimer">
+    <strong>Health Disclaimer:</strong>
+    This page provides general menstrual health education only.
+    Menstrual experiences vary from person to person.
+    Consult a qualified healthcare professional for personal
+    concerns or unusual symptoms.
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer-compact">
+    <a class="footer-brand" href="index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>HealthCare+</strong></a>
+    <nav class="footer-links" aria-label="Quick links"><a href="index.html">Home</a><a href="index.html#health-awareness">Health Awareness</a><a href="medical-camps.html">Medical Camps</a></nav>
+    <span class="footer-copyright">© 2026 HealthCare+. All rights reserved.</span>
+</footer>
+
+<script>
+const menstrualTopics = [
+    {
+        title: "Understanding Menstruation",
+        topics: [
+            "What Is Menstruation?",
+            "Why Do Periods Happen?",
+            "The Role of Hormones",
+            "What Is Menstrual Blood?",
+            "First Period (Menarche) Awareness"
+        ]
+    },
+    {
+        title: "Menstrual Cycle",
+        topics: [
+            "What Is the Menstrual Cycle?",
+            "Menstrual Phase",
+            "Follicular Phase",
+            "Ovulation",
+            "Luteal Phase",
+            "Understanding Cycle Variations"
+        ]
+    },
+    {
+        title: "Period Symptoms & Changes",
+        topics: [
+            "Menstrual Cramps",
+            "Bloating",
+            "Breast Tenderness",
+            "Mood Changes",
+            "Fatigue",
+            "Premenstrual Syndrome (PMS)"
+        ]
+    },
+    {
+        title: "Menstrual Hygiene Practices",
+        topics: [
+            "Importance of Menstrual Hygiene",
+            "Safe Personal Hygiene",
+            "Changing Menstrual Products",
+            "Washing & Hand Hygiene",
+            "Safe Disposal of Used Products",
+            "Menstrual Hygiene at School & Work"
+        ]
+    },
+    {
+        title: "Sanitary Products & Safe Usage",
+        topics: [
+            "Sanitary Pads",
+            "Reusable Cloth Pads",
+            "Tampons",
+            "Menstrual Cups",
+            "Choosing Suitable Products",
+            "Product Cleaning & Storage"
+        ]
+    },
+    {
+        title: "Period Pain & Management",
+        topics: [
+            "Understanding Period Pain",
+            "Heat Therapy Awareness",
+            "Gentle Physical Activity",
+            "Rest & Comfort",
+            "When Period Pain Needs Medical Attention"
+        ]
+    },
+    {
+        title: "Menstrual Problems & Disorders",
+        topics: [
+            "Irregular Periods",
+            "Heavy Menstrual Bleeding",
+            "Painful Periods (Dysmenorrhea)",
+            "Absent Periods (Amenorrhea)",
+            "PCOS Awareness",
+            "Endometriosis Awareness"
+        ]
+    },
+    {
+        title: "Nutrition During Menstruation",
+        topics: [
+            "Balanced Diet",
+            "Iron-Rich Foods",
+            "Calcium & Other Nutrients",
+            "Hydration",
+            "Food & Period Health Myths"
+        ]
+    },
+    {
+        title: "Menstrual Health & Lifestyle",
+        topics: [
+            "Physical Activity",
+            "Sleep & Rest",
+            "Stress Management",
+            "Emotional Well-being",
+            "Healthy Daily Habits"
+        ]
+    },
+    {
+        title: "Myths vs Facts",
+        topics: [
+            "Food-Related Period Myths",
+            "Movement During Periods",
+            "Bathing & Personal Hygiene",
+            "Menstruation & Daily Activities",
+            "Menstrual Blood Myths",
+            "Scientific Facts About Periods"
+        ]
+    },
+    {
+        title: "When to Consult a Doctor",
+        topics: [
+            "Very Heavy Bleeding",
+            "Severe or Worsening Pain",
+            "Periods That Stop Unexpectedly",
+            "Bleeding Between Periods",
+            "Unusual Symptoms",
+            "Preparing for a Doctor Consultation"
+        ]
+    },
+];
+
+const menstrualOverviews = {
+    "Understanding Menstruation":"Learn what menstruation is, how the cycle relates to reproductive health, and what a first period may involve.",
+    "Menstrual Cycle":"Explore the main phases of the menstrual cycle and why cycle length and experiences can vary.",
+    "Period Symptoms & Changes":"Review common physical and emotional changes, how to track them, and when a change may deserve care.",
+    "Menstrual Hygiene Practices":"Learn practical hygiene, changing and disposal awareness for home, school and work.",
+    "Sanitary Products & Safe Usage":"Compare common menstrual products and learn to follow product instructions and keep reusable items clean.",
+    "Period Pain & Management":"Understand period discomfort, gentle self-care options and signs that need a healthcare assessment.",
+    "Menstrual Problems & Disorders":"Learn about changes such as heavy, irregular or absent periods and when to discuss them with a clinician.",
+    "Nutrition During Menstruation":"Explore balanced eating and hydration without relying on restrictive food rules or period myths.",
+    "Menstrual Health & Lifestyle":"Review sleep, comfort, everyday movement and emotional wellbeing as parts of general menstrual health.",
+    "Myths vs Facts":"Check common menstrual-health claims against reliable public-health information.",
+    "When to Consult a Doctor":"Recognize changes that are worth discussing with a qualified healthcare professional and prepare questions.",
+};
+
+const menstrualSessionPoints = {
+    "Understanding Menstruation":["Menstruation is a normal body process, and experiences can vary.","Puberty education should be respectful, age-appropriate and free of shame.","Questions or worrying changes can be discussed with a trusted health worker."],
+    "Menstrual Cycle":["A cycle is tracked from the first day of one period to the first day of the next.","Cycle patterns may vary, especially in the first years after periods begin.","A simple calendar can help describe changes during a health visit."],
+    "Period Symptoms & Changes":["People can experience different physical or emotional changes.","Notice patterns, how long they last and whether they affect daily activities.","Severe, persistent or worrying symptoms deserve professional advice."],
+    "Menstrual Hygiene Practices":["Clean hands and access to clean water support safer hygiene.","Change and dispose of products according to their instructions and local facilities.","Menstrual care should be private, dignified and possible at school and work."],
+    "Sanitary Products & Safe Usage":["Products differ; choose one that is comfortable and available to you.","Follow product instructions, including cleaning reusable products properly.","If irritation or discomfort continues, ask a healthcare professional."],
+    "Period Pain & Management":["Period discomfort varies between people and across cycles.","Track pain and how it affects usual activities.","Seek advice for severe, worsening or persistent pain; do not self-diagnose."],
+    "Menstrual Problems & Disorders":["Heavy, irregular or absent bleeding can have different causes.","A symptom list and cycle dates help a clinician assess the concern.","Only a qualified professional can evaluate a possible disorder."],
+    "Nutrition During Menstruation":["A varied, balanced diet and fluids support general wellbeing.","Avoid restrictive food rules based on menstrual myths.","Ask a clinician about persistent fatigue or other health concerns."],
+    "Menstrual Health & Lifestyle":["Adequate sleep and emotional wellbeing support general health.","Light everyday movement is optional; rest when you feel unwell or uncomfortable.","Seek advice if pain or bleeding repeatedly interrupts daily activities."],
+    "Myths vs Facts":["Menstruation is a normal biological process, not a reason for stigma.","Check health claims against trusted public-health sources.","People's experiences are not all the same."],
+    "When to Consult a Doctor":["Seek advice about severe pain, very heavy bleeding or major cycle changes.","Write down when changes began and any medicines or products used.","For sudden severe illness, seek urgent medical care."],
+};
+
+function showTopics(index) {
+    const section = menstrualTopics[index];
+
+    const details = document.getElementById("menDetails");
+    const title = document.getElementById("menDetailTitle");
+    const list = document.getElementById("menTopicList");
+
+    title.textContent = section.title;
+    list.innerHTML = "";
+    document.getElementById("menOverview").innerHTML = `<span class="men-tag">2-MINUTE QUICK GUIDE</span><h4>${section.title}</h4><p>${menstrualOverviews[section.title]}</p><div class="men-overview-actions"><button type="button" onclick="setMenTab('session')">Show practical steps ↓</button></div><p class="men-quick-note">General education only. For personal symptoms or urgent concerns, speak with a qualified healthcare professional.</p>`;
+    document.getElementById("menSession").innerHTML = `<article class="men-session-card"><h4>Learning Session · ${section.title}</h4><p>${menstrualOverviews[section.title]}</p><strong>Session checkpoints</strong><ul>${menstrualSessionPoints[section.title].map(point => `<li>${point}</li>`).join("")}</ul><div class="men-session-note">For personal symptoms, speak with a qualified healthcare professional. This learning session is general health education, not a diagnosis.</div></article>`;
+    setMenTab("overview");
+
+    section.topics.forEach(topic => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "men-topic";
+        item.textContent = "→ " + topic;
+        item.addEventListener("click", () => {
+            title.textContent = topic;
+            document.getElementById("menOverview").innerHTML = `<span class="men-tag">QUICK ANSWER · ${section.title}</span><h4>${topic}</h4><p>${menstrualOverviews[section.title]}</p><div class="men-overview-actions"><button type="button" onclick="setMenTab('session')">Show practical steps ↓</button><button type="button" onclick="setMenTab('sources')">Open official sources ↗</button></div><p class="men-quick-note">This is general learning information, not a diagnosis. Ask a healthcare professional about personal symptoms.</p>`;
+            document.getElementById("menSession").innerHTML = `<article class="men-session-card"><h4>Learning Session · ${topic}</h4><p>${menstrualOverviews[section.title]}</p><strong>What to remember</strong><ul>${menstrualSessionPoints[section.title].map(point => `<li>${point}</li>`).join("")}</ul><div class="men-session-note">Use this topic to prepare questions for a health visit. A clinician can assess personal symptoms.</div></article>`;
+            setMenTab("session");
+        });
+
+        list.appendChild(item);
+    });
+
+    details.classList.add("active");
+    document.body.style.overflow = "hidden";
+    document.querySelector(".men-modal-close").focus();
+}
+
+function setMenTab(name) {
+    document.querySelectorAll(".men-lesson-tab").forEach(button => button.classList.toggle("active", button.dataset.menTab === name));
+    document.querySelectorAll(".men-lesson-panel").forEach(panel => panel.classList.toggle("active", panel.id === "men" + name[0].toUpperCase() + name.slice(1)));
+}
+
+document.querySelectorAll(".men-lesson-tab").forEach(button => button.addEventListener("click", () => setMenTab(button.dataset.menTab)));
+
+function closeMenDetails() {
+    document.getElementById("menDetails").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("menDetails").addEventListener("click", event => {
+    if (event.target.id === "menDetails") closeMenDetails();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.getElementById("menDetails").classList.contains("active")) closeMenDetails();
+});
+
+// CATEGORY SEARCH
+document.getElementById("menSearch").addEventListener("input", function() {
+    const search = this.value.toLowerCase().trim();
+    const cards = document.querySelectorAll(".men-card");
+
+    let visible = 0;
+
+    cards.forEach(card => {
+        const match = !search || (card.dataset.title + " " + card.textContent).toLowerCase().includes(search);
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) visible++;
+    });
+
+    document.getElementById("menNoResults").style.display =
+        visible === 0 ? "block" : "none";
+
+    closeMenDetails();
+});
+</script>
+
+<script src="js/api-client.js"></script>
+<script src="js/translations-static.js"></script>
+<script src="js/language-client.js"></script>
+</body>
+</html>

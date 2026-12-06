@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a64d79">
+
+<title>Maternal Health | HealthCare+</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/footer.css">
+
+<style>
+:root {
+    --primary: #a64d79;
+    --primary-dark: #793454;
+    --light: #fff0f6;
+    --background: #faf7f9;
+    --white: #ffffff;
+    --text: #352b32;
+    --muted: #80727b;
+    --border: #eee3e9;
+    --shadow: 0 5px 20px rgba(90,40,65,0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.logo i {
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.back-btn {
+    background: var(--light);
+    color: var(--primary-dark);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 24px 50px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,#793454,#c66b96);
+    border-radius: 20px;
+    padding: 37px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.16);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(26px,4vw,38px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #ffeaf3;
+}
+
+.hero-icon {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 125px;
+    color: rgba(255,255,255,0.14);
+}
+
+/* SECTION */
+
+.section {
+    margin-top: 34px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* INTRO */
+
+.intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.intro-icon {
+    min-width: 50px;
+    height: 50px;
+    background: var(--light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.intro-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.intro-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* TOPIC GRID */
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.journey-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+    text-align: left;
+    width: 100%;
+}
+
+.journey-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: #e3b7cb;
+}
+
+.journey-icon {
+    width: 46px;
+    height: 46px;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+.journey-card h3 {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.journey-card span {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* CARE GRID */
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+.care-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 17px;
+    display: flex;
+    gap: 13px;
+}
+
+.care-card i {
+    min-width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.care-card h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.care-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* WARNING */
+
+.warning-panel {
+    background: #fff5f0;
+    border: 1px solid #f2d9cb;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.warning-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.warning-title i {
+    color: #ce704c;
+    font-size: 19px;
+}
+
+.warning-title h3 {
+    font-size: 14px;
+}
+
+.warning-panel p {
+    color: #795d52;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* DETAIL VIEW */
+
+.detail-view {
+    display: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-top: 28px;
+    scroll-margin-top: 85px;
+}
+
+.detail-view.active {
+    display: block;
+}
+
+.detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-top h2 {
+    font-size: 20px;
+}
+
+.close-btn {
+    border: none;
+    background: var(--light);
+    color: var(--primary-dark);
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+}
+
+.tab-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.tab-content {
+    display: none;
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin: 18px 0 8px;
+}
+
+.tab-content h3:first-child {
+    margin-top: 0;
+}
+
+.tab-content p {
+    margin-bottom: 12px;
+}
+
+.tab-content ul {
+    padding-left: 20px;
+    margin: 8px 0 15px;
+}
+
+.tab-content li {
+    margin-bottom: 7px;
+}
+
+/* Clear, calm reading rhythm shared across maternal learning modules */
+.tab-content { font-size: 14px; line-height: 1.75; max-width: 780px; }
+.tab-content h3 { font-size: 17px; line-height: 1.35; }
+.tab-content li { margin-bottom: 9px; }
+.journey-card, .care-card, .fact-card, .video-card, .source-card {
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(43, 25, 37, .055);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.journey-card:hover, .care-card:hover, .fact-card:hover, .video-card:hover, .source-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(43, 25, 37, .10);
+}
+.learning-kicker { display:inline-flex; margin-bottom:9px; color:var(--primary); font-size:10px; font-weight:800; letter-spacing:.1em; }
+.learning-lead { max-width:68ch; color:var(--muted); line-height:1.7; }
+.detail-view {
+    position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center;
+    width:100%; height:100%; max-width:none; margin:0; padding:22px; overflow:auto;
+    background:rgba(20, 30, 38, .48); border:0; border-radius:0; scroll-margin:0;
+}
+.detail-view.active { display:flex; }
+.detail-panel { width:min(1040px,100%); max-height:88vh; overflow:auto; background:#fff; border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:0 24px 70px rgba(15,24,35,.24); }
+@media(max-width:640px) { .detail-view { padding:10px; } .detail-panel { max-height:92vh; padding:15px; border-radius:16px; } }
+
+.content-box {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px;
+    margin: 13px 0;
+}
+
+.content-box strong {
+    color: var(--text);
+}
+
+.fact-card {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 11px;
+}
+
+.fact-card strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.fact-label {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* VIDEO */
+
+.video-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 13px;
+    background: white;
+}
+
+.video-card h3 {
+    margin-top: 0;
+}
+
+.video-card a,
+.resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--light);
+    color: var(--primary-dark);
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.video-card a:hover,
+.resource-link:hover {
+    background: #f8dce9;
+}
+
+/* QUIZ */
+
+.quiz-question {
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 11px;
+    margin-bottom: 13px;
+}
+
+.quiz-question h3 {
+    margin: 0 0 12px;
+}
+
+.quiz-option {
+    display: block;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.quiz-option input {
+    margin-right: 8px;
+    accent-color: var(--primary);
+}
+
+.quiz-submit {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.quiz-result {
+    margin-top: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* FAQ */
+
+.faq-list {
+    display: grid;
+    gap: 10px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: none;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.faq-question i {
+    color: var(--primary);
+    transition: 0.2s;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 16px 16px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
+
+/* SOURCES */
+
+.source-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+}
+
+.source-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.source-card i {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.source-card h3 {
+    font-size: 11px;
+    color: var(--text);
+}
+
+.source-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+    margin-top: 28px;
+    background: #fff8e8;
+    border: 1px solid #f0e4c6;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.disclaimer i {
+    color: #b58b2d;
+    font-size: 18px;
+}
+
+.disclaimer h3 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.disclaimer p {
+    color: #786b4c;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #512b40;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .journey-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-icon {
+        font-size: 90px;
+        right: 4%;
+    }
+}
+
+@media(max-width:600px) {
+    .navbar {
+        min-height: 62px;
+        padding: 10px 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo i {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .back-btn {
+        font-size: 10px;
+        padding: 9px 10px;
+    }
+
+    .container {
+        padding: 18px 13px 35px;
+    }
+
+    .hero {
+        padding: 25px 19px;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        max-width: 260px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        max-width: 260px;
+    }
+
+    .hero-icon {
+        font-size: 65px;
+        right: 10px;
+        top: auto;
+        bottom: 10px;
+        transform: none;
+    }
+
+    .section {
+        margin-top: 26px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .section-heading p {
+        font-size: 10px;
+    }
+
+    .intro-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .intro-icon {
+        min-width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .intro-card h3 {
+        font-size: 13px;
+    }
+
+    .intro-card p {
+        font-size: 10px;
+    }
+
+    .journey-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .journey-card {
+        padding: 14px 12px;
+    }
+
+    .journey-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .journey-card h3 {
+        font-size: 11px;
+    }
+
+    .journey-card p {
+        font-size: 9px;
+    }
+
+    .care-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .source-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .detail-view {
+        padding: 15px;
+    }
+
+    .detail-top h2 {
+        font-size: 15px;
+    }
+
+    .tab-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .disclaimer {
+        padding: 13px;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="css/polish.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        HealthCare+
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medical-camps.html">Medical Camps</a>
+        <a href="verified-information.html">Verified Information</a>
+        <a href="maternal-health.html" class="active" aria-current="page">Maternal Health</a>
+    </nav>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <i class="fa-solid fa-person-pregnant"></i>
+                MATERNAL HEALTH AWARENESS
+            </div>
+
+            <h1>Maternal Health & Care</h1>
+
+            <p>
+                Supporting mothers through pregnancy, childbirth
+                and the postnatal period with reliable health
+                information and awareness.
+            </p>
+
+        </div>
+
+        <i class="fa-solid fa-heart hero-icon"></i>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Understanding Maternal Health</h2>
+                <p>Learn why maternal health matters.</p>
+            </div>
+        </div>
+
+        <div class="intro-card">
+
+            <div class="intro-icon">
+                <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+
+            <div>
+                <h3>Care for Every Mother</h3>
+
+                <p>
+                    Maternal health includes the health and well-being
+                    of women during pregnancy, childbirth and after
+                    delivery. Regular antenatal care, skilled support
+                    during childbirth and postnatal care are important
+                    parts of maternal healthcare.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MATERNAL JOURNEY -->
+
+    <section class="section" id="maternalJourney">
+
+        <div class="section-heading">
+            <div>
+                <h2>The Maternal Health Journey</h2>
+                <p>Choose a topic to explore its complete learning package.</p>
+            </div>
+        </div>
+
+        <div class="journey-grid">
+
+            <button class="journey-card" onclick="openTopic('Before Pregnancy')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3>Before Pregnancy</h3>
+                <p>Understand health preparation and pre-pregnancy care.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+            <button class="journey-card" onclick="openTopic('During Pregnancy')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-person-pregnant"></i>
+                </div>
+                <h3>During Pregnancy</h3>
+                <p>Learn about antenatal care and pregnancy health awareness.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+            <button class="journey-card" onclick="openTopic('Childbirth Care')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <h3>Childbirth Care</h3>
+                <p>Understand skilled birth assistance and delivery planning.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+            <button class="journey-card" onclick="openTopic('Postnatal Care')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-baby"></i>
+                </div>
+                <h3>Postnatal Care</h3>
+                <p>Learn about care and recovery after childbirth.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+            <button class="journey-card" onclick="openTopic('Maternal Nutrition')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-apple-whole"></i>
+                </div>
+                <h3>Maternal Nutrition</h3>
+                <p>Explore balanced nutrition during and after pregnancy.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+            <button class="journey-card" onclick="openTopic('Mental Wellbeing')">
+                <div class="journey-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3>Mental Wellbeing</h3>
+                <p>Understand emotional well-being and support for mothers.</p>
+                <span>Explore Topic →</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOPIC LEARNING PACKAGE -->
+
+    <section class="detail-view" id="topicDetails" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-panel">
+
+        <div class="detail-top">
+
+            <h2 id="detailTitle">Maternal Health Learning Package</h2>
+
+            <button class="close-btn" onclick="closeTopic()">
+                <i class="fa-solid fa-xmark"></i> Close
+            </button>
+
+        </div>
+
+        <div class="tabs" id="topicTabs">
+
+            <button class="tab-btn active" data-tab="information">Overview</button>
+            <button class="tab-btn" data-tab="myths">Facts & Myths</button>
+            <button class="tab-btn" data-tab="lesson">Learning Session</button>
+            <button class="tab-btn" data-tab="video">Video Learning</button>
+            <button class="tab-btn" data-tab="prevention">Prevention & Care</button>
+            <button class="tab-btn" data-tab="warning">Warning Signs</button>
+            <button class="tab-btn" data-tab="quiz">Knowledge Quiz</button>
+            <button class="tab-btn" data-tab="faqs">FAQs</button>
+            <button class="tab-btn" data-tab="sources">Verified Sources</button>
+
+        </div>
+
+        <div id="tabContent">
+
+            <div class="tab-content active" id="information"></div>
+            <div class="tab-content" id="myths"></div>
+            <div class="tab-content" id="lesson"></div>
+            <div class="tab-content" id="video"></div>
+            <div class="tab-content" id="prevention"></div>
+            <div class="tab-content" id="warning"></div>
+            <div class="tab-content" id="quiz"></div>
+            <div class="tab-content" id="faqs"></div>
+            <div class="tab-content" id="sources"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <details class="hc-content-fold"><summary><strong>Frequently asked questions</strong><span>Open short answers</span></summary>
+    <!-- GENERAL FAQ -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about maternal healthcare.</p>
+            </div>
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What is maternal healthcare?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Maternal healthcare includes healthcare services
+                    provided before, during and after pregnancy,
+                    including childbirth and postnatal care.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Why are pregnancy checkups important?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Regular antenatal checkups help healthcare
+                    professionals monitor the health of the mother
+                    and developing baby and identify concerns
+                    that may need attention.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What is postnatal care?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Postnatal care is healthcare and support provided
+                    to the mother and baby after childbirth.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Where can mothers get healthcare support?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Mothers can seek guidance from qualified
+                    healthcare professionals, government health
+                    facilities and recognized maternal health services.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    </details>
+    <!-- TRUSTED SOURCES -->
+    <details class="hc-content-fold"><summary><strong>Trusted health references</strong><span>Open official sources</span></summary>
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Trusted Health Resources</h2>
+                <p>Official maternal and reproductive health resources.</p>
+            </div>
+        </div>
+
+        <div class="source-grid">
+
+            <a class="source-card"
+               href="https://www.who.int/health-topics/maternal-health"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-globe"></i>
+                <div>
+                    <h3>WHO Maternal Health</h3>
+                    <p>Global maternal health guidance</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://nhm.gov.in/"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-hospital"></i>
+                <div>
+                    <h3>National Health Mission</h3>
+                    <p>Indian public health programmes</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://www.unicef.org/health/maternal-health"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-children"></i>
+                <div>
+                    <h3>UNICEF</h3>
+                    <p>Maternal and child health resources</p>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    </details>
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+            <h3>Medical Disclaimer</h3>
+            <p>
+                This page provides general educational information
+                only. It is not a substitute for professional medical
+                advice, diagnosis or treatment. Every pregnancy is
+                different. Always consult a qualified healthcare
+                professional for personal medical guidance.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer-compact">
+    <a class="footer-brand" href="index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>HealthCare+</strong></a>
+    <nav class="footer-links" aria-label="Quick links"><a href="index.html">Home</a><a href="index.html#health-awareness">Health Awareness</a><a href="medical-camps.html">Medical Camps</a></nav>
+    <span class="footer-copyright">© 2026 HealthCare+. All rights reserved.</span>
+</footer>
+
+
+<script>
+
+/* MATERNAL HEALTH TOPIC DATA */
+
+const maternalTopics = {
+
+    "Before Pregnancy": {
+        intro: "Pre-pregnancy care helps people understand their health and prepare for a planned pregnancy with support from qualified healthcare professionals.",
+        points: [
+            "Discuss existing health conditions and medicines with a healthcare professional.",
+            "Ask about recommended vaccinations and health checks.",
+            "Discuss folic acid and other supplements with a qualified professional.",
+            "Seek guidance about nutrition, lifestyle and reproductive health."
+        ],
+        myths: [
+            ["Myth: Pre-pregnancy healthcare is unnecessary.", "Fact: A pre-pregnancy consultation can help identify health needs and support informed planning."],
+            ["Myth: All medicines are safe during pregnancy.", "Fact: Some medicines may need review. Never start or stop prescribed medicines without professional advice."]
+        ],
+        care: [
+            "Arrange a pre-pregnancy consultation if planning a pregnancy.",
+            "Discuss medical history and family health history.",
+            "Ask a healthcare professional about suitable nutrition and supplements.",
+            "Avoid tobacco and alcohol, and seek support if needed."
+        ],
+        warnings: [
+            "Seek medical advice for existing health conditions before planning pregnancy.",
+            "Discuss any regular medicines or supplements with a qualified professional.",
+            "Seek urgent care for severe or sudden health concerns."
+        ],
+        faqs: [
+            ["Why is pre-pregnancy care useful?", "It helps review health conditions, medicines and preventive care before pregnancy."],
+            ["Should I stop my regular medicine before pregnancy?", "Do not stop prescribed medicines on your own. Discuss them with your healthcare professional."]
+        ],
+        quiz: {
+            question: "Who should review regular medicines when planning a pregnancy?",
+            options: ["A social media influencer", "A qualified healthcare professional", "An online advertisement"],
+            answer: 1,
+            explanation: "A qualified healthcare professional can review medicines and discuss appropriate options."
+        }
+    },
+
+    "During Pregnancy": {
+        intro: "Pregnancy care includes regular antenatal checkups, health education, recommended tests and support from qualified healthcare professionals.",
+        points: [
+            "Register for antenatal care early and attend recommended appointments.",
+            "Discuss recommended tests, vaccinations and supplements with the care team.",
+            "Ask questions about changes in the body and pregnancy health.",
+            "Follow individual advice from the healthcare professional."
+        ],
+        myths: [
+            ["Myth: Antenatal checkups are needed only when a person feels unwell.", "Fact: Regular checkups are important even when someone feels well."],
+            ["Myth: Every pregnancy is exactly the same.", "Fact: Pregnancy experiences and healthcare needs can differ from person to person."]
+        ],
+        care: [
+            "Attend antenatal appointments as advised.",
+            "Discuss test results and concerns with the care team.",
+            "Follow professional guidance about nutrition, activity and supplements.",
+            "Keep important medical records and appointment information."
+        ],
+        warnings: [
+            "Heavy vaginal bleeding needs urgent assessment.",
+            "Severe headache, vision changes or seizures need urgent medical attention.",
+            "Difficulty breathing or severe abdominal pain needs urgent assessment.",
+            "Contact a healthcare professional promptly if you are concerned about reduced or changed baby movements."
+        ],
+        faqs: [
+            ["What is antenatal care?", "Antenatal care is healthcare and support provided during pregnancy."],
+            ["Can I ask questions during checkups?", "Yes. Sharing concerns and asking questions helps you understand your care."]
+        ],
+        quiz: {
+            question: "Why are regular antenatal checkups important?",
+            options: ["Only to collect documents", "To monitor health and identify concerns", "They are not useful"],
+            answer: 1,
+            explanation: "Antenatal checkups help monitor the health of the mother and developing baby."
+        }
+    },
+
+    "Childbirth Care": {
+        intro: "Childbirth care focuses on safe, respectful and skilled support during labour and delivery, with access to emergency care when needed.",
+        points: [
+            "Discuss a birth plan and delivery facility with a qualified care team.",
+            "Understand how to reach the chosen health facility.",
+            "Know whom to contact when labour begins.",
+            "Ask about available emergency referral and transport arrangements."
+        ],
+        myths: [
+            ["Myth: A birth plan can never change.", "Fact: Care plans may change depending on the health needs of the mother and baby."],
+            ["Myth: Skilled birth support is not important.", "Fact: Skilled healthcare support helps provide appropriate care during childbirth."]
+        ],
+        care: [
+            "Discuss delivery arrangements with the healthcare team.",
+            "Keep relevant health records accessible.",
+            "Know the route and transport options to the health facility.",
+            "Follow the care team's guidance during labour and delivery."
+        ],
+        warnings: [
+            "Heavy bleeding requires immediate medical attention.",
+            "Seizures or loss of consciousness require emergency care.",
+            "Severe breathing difficulty needs urgent assessment.",
+            "Do not delay contacting the health facility when serious concerns arise."
+        ],
+        faqs: [
+            ["What is skilled birth attendance?", "It means care during childbirth from appropriately trained and qualified health professionals."],
+            ["Why plan delivery arrangements?", "Planning helps the family understand where to seek care and how to reach the facility."]
+        ],
+        quiz: {
+            question: "Who should provide skilled support during childbirth?",
+            options: ["A qualified birth-care professional", "An untrained online adviser", "A social media group"],
+            answer: 0,
+            explanation: "Qualified healthcare professionals are trained to provide childbirth care and respond to complications."
+        }
+    },
+
+    "Postnatal Care": {
+        intro: "Postnatal care supports the health and well-being of the mother and baby after childbirth. Follow-up care helps identify concerns and provide guidance.",
+        points: [
+            "Attend postnatal checkups as advised.",
+            "Discuss physical recovery, bleeding, pain and other concerns.",
+            "Ask for guidance about breastfeeding and newborn care.",
+            "Seek emotional support when needed."
+        ],
+        myths: [
+            ["Myth: Healthcare is no longer needed after delivery.", "Fact: Postnatal care is important for both mother and baby."],
+            ["Myth: Emotional difficulties after childbirth should always be ignored.", "Fact: Emotional concerns deserve support and professional attention."]
+        ],
+        care: [
+            "Follow the postnatal follow-up plan given by the healthcare team.",
+            "Ask for support with feeding and newborn care.",
+            "Discuss rest, recovery and nutrition with a professional.",
+            "Share physical or emotional concerns with someone qualified to help."
+        ],
+        warnings: [
+            "Heavy bleeding after childbirth needs urgent medical assessment.",
+            "Fever or severe abdominal pain should be assessed promptly.",
+            "Severe headache, vision changes or difficulty breathing need urgent care.",
+            "Seek urgent support for severe emotional distress or concerns about safety."
+        ],
+        faqs: [
+            ["What is postnatal care?", "It is care and support for the mother and baby after childbirth."],
+            ["Should I attend follow-up appointments if I feel well?", "Yes. Follow the schedule recommended by your healthcare professional."]
+        ],
+        quiz: {
+            question: "Who benefits from postnatal care?",
+            options: ["Only the baby", "Only the mother", "Both mother and baby"],
+            answer: 2,
+            explanation: "Postnatal care supports the health of both mother and baby."
+        }
+    },
+
+    "Maternal Nutrition": {
+        intro: "Nutrition during pregnancy and after childbirth supports general health. Individual dietary needs can vary, so seek advice from a qualified healthcare professional.",
+        points: [
+            "Choose a varied and balanced diet according to individual needs.",
+            "Discuss iron, folic acid and other supplements with a professional.",
+            "Follow safe food and drinking-water practices.",
+            "Ask for help if nausea or other problems make eating difficult."
+        ],
+        myths: [
+            ["Myth: One special food is enough for a healthy pregnancy.", "Fact: A varied diet and appropriate professional guidance are important."],
+            ["Myth: Supplements should be taken in any amount.", "Fact: Supplements should be used according to professional advice."]
+        ],
+        care: [
+            "Discuss dietary needs with a qualified healthcare professional.",
+            "Include a variety of foods as suitable for your health and circumstances.",
+            "Follow professional advice about supplements.",
+            "Ask for support if food access or eating difficulties are a concern."
+        ],
+        warnings: [
+            "Seek medical advice if persistent vomiting makes it difficult to keep fluids down.",
+            "Discuss concerns about nutrition or weight changes with a healthcare professional.",
+            "Seek urgent help for severe weakness, fainting or other serious symptoms."
+        ],
+        faqs: [
+            ["Is nutrition important during pregnancy?", "Yes. Appropriate nutrition supports maternal health and pregnancy."],
+            ["Should everyone take the same supplements?", "No. Supplement needs should be discussed with a qualified healthcare professional."]
+        ],
+        quiz: {
+            question: "Who can guide you about supplements during pregnancy?",
+            options: ["A qualified healthcare professional", "An online advertisement", "An unverified social media post"],
+            answer: 0,
+            explanation: "A qualified professional can advise based on individual health needs."
+        }
+    },
+
+    "Mental Wellbeing": {
+        intro: "Mental well-being is an important part of maternal health. Emotional changes can occur during pregnancy and after childbirth. Support and professional care are available.",
+        points: [
+            "Talk openly with a trusted person or healthcare professional.",
+            "Ask for help when stress or emotional difficulties affect daily life.",
+            "Make time for rest and supportive relationships where possible.",
+            "Remember that asking for help is a positive step."
+        ],
+        myths: [
+            ["Myth: Every mother should feel happy all the time.", "Fact: Emotional experiences differ, and difficult feelings deserve understanding and support."],
+            ["Myth: Asking for mental health support is a weakness.", "Fact: Seeking support is an important part of healthcare."]
+        ],
+        care: [
+            "Discuss emotional changes during antenatal and postnatal visits.",
+            "Seek support from trusted family members or friends.",
+            "Ask a qualified professional about available mental health services.",
+            "Make a support plan with your healthcare team if needed."
+        ],
+        warnings: [
+            "Seek professional help if sadness, anxiety or distress persists or affects daily life.",
+            "Seek urgent professional support if you feel unable to keep yourself or your baby safe.",
+            "Do not hesitate to contact emergency services when there is an immediate safety concern."
+        ],
+        faqs: [
+            ["Can emotional changes happen after childbirth?", "Yes. Emotional experiences vary. Persistent or severe concerns should be discussed with a professional."],
+            ["Where can a mother seek emotional support?", "A healthcare professional can help identify suitable mental health support and services."]
+        ],
+        quiz: {
+            question: "What should someone do if emotional distress continues?",
+            options: ["Ignore it", "Seek support from a qualified professional", "Rely only on online rumours"],
+            answer: 1,
+            explanation: "A qualified professional can assess concerns and help connect someone with suitable support."
+        }
+    }
+
+};
+
+
+/* OPEN TOPIC */
+
+let activeMaternalTopic = "";
+
+function openTopic(topic) {
+
+    const data = maternalTopics[topic];
+
+    if (!data) return;
+
+    activeMaternalTopic = topic;
+    document.getElementById("detailTitle").textContent = topic + " – Learning Package";
+
+    renderTopic(data, topic);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tab-content").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    document.querySelector('[data-tab="information"]').classList.add("active");
+    document.getElementById("information").classList.add("active");
+
+    const detail = document.getElementById("topicDetails");
+
+    detail.classList.add("active");
+    document.body.style.overflow = "hidden";
+    document.querySelector("#topicDetails .close-btn").focus();
+
+}
+
+
+/* RENDER TOPIC CONTENT */
+
+function renderTopic(data, topic) {
+
+    document.getElementById("information").innerHTML = `
+        <span class="learning-kicker">QUICK GUIDE</span>
+        <h3>About ${topic}</h3>
+        <p class="learning-lead">${data.intro}</p>
+
+        <h3>Important Things to Know</h3>
+        <ul>
+            ${data.points.map(point => `<li>${point}</li>`).join("")}
+        </ul>
+
+        <div class="content-box">
+            <strong>Learning Note</strong>
+            <p>Use this information to understand maternal health and prepare questions for your healthcare professional. Individual care needs may differ.</p>
+        </div>
+    `;
+
+
+    document.getElementById("myths").innerHTML = `
+        <h3>Facts vs Myths – ${topic}</h3>
+        ${data.myths.map(item => `
+            <div class="fact-card">
+                <strong><span class="fact-label">MYTH:</span> ${item[0].replace("Myth: ","")}</strong>
+                <p><span class="fact-label">FACT:</span> ${item[1].replace("Fact: ","")}</p>
+            </div>
+        `).join("")}
+    `;
+
+
+    document.getElementById("lesson").innerHTML = `
+        <h3>Learning Session – ${topic}</h3>
+        <p class="learning-lead">${data.intro}</p>
+        <div class="content-box"><strong>Key learning points</strong><ul>${data.points.slice(0,4).map(point => `<li>${point}</li>`).join("")}</ul></div>
+        <div class="content-box"><strong>Take this to your next check-up</strong><p>Note your questions and discuss them with your antenatal care provider. Personal recommendations depend on your pregnancy and health history.</p></div>
+        <p>General education only. This session does not replace antenatal care or urgent medical assessment.</p>
+    `;
+
+
+    document.getElementById("video").innerHTML = `
+        <h3>Video Learning – ${topic}</h3>
+        <p>Watch a Hindi antenatal-care video here, or open the Government of India’s maternal-health video library.</p>
+
+        <div class="video-card">
+            <h3><i class="fa-solid fa-circle-play"></i> Antenatal check-up · UNICEF India</h3>
+            <p>A Hindi-language learning video on pregnancy check-ups, produced by UNICEF India.</p>
+            <div class="content-box" style="position:relative;aspect-ratio:16/9;overflow:hidden;padding:0;background:#102b37">
+                <iframe src="https://www.youtube-nocookie.com/embed/aU0E_5njwdE?rel=0" title="UNICEF India: antenatal check-up video in Hindi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+            </div>
+            <a href="https://www.youtube.com/watch?v=aU0E_5njwdE" target="_blank" rel="noopener noreferrer">Open video on YouTube ↗</a>
+        </div>
+
+        <div class="video-card">
+            <h3><i class="fa-solid fa-circle-play"></i> National Health Mission · Video Materials</h3>
+            <p>Government of India videos include antenatal care, safe motherhood, iron-folic acid and JSSK awareness.</p>
+            <a href="https://nhm.gov.in/nhm/nrhm.html/index1.php?lang=1&amp;level=3&amp;lid=279&amp;sublinkid=840" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-circle-play"></i> Open NHM video library ↗
+            </a>
+        </div>
+
+        <div class="video-card">
+            <h3><i class="fa-solid fa-hospital"></i> Safe Motherhood · NHM</h3>
+            <p>Government of India maternal-health resources and official IEC video materials.</p>
+            <a href="https://nhm.gov.in/index1.php?level=2&amp;lid=218&amp;sublinkid=822" target="_blank" rel="noopener noreferrer">
+                Open Maternal Health resources ↗
+            </a>
+        </div>
+
+        <div class="content-box">
+            <strong>Learning note</strong>
+            <p>These are educational resources. Discuss personal pregnancy-care questions with a qualified healthcare professional.</p>
+        </div>
+    `;
+
+    document.getElementById("prevention").innerHTML = `
+        <h3>Prevention & Care – ${topic}</h3>
+        <ul>
+            ${data.care.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <div class="content-box">
+            <strong>Remember</strong>
+            <p>Do not start, stop or change medicines or supplements based only on online information. Ask a qualified healthcare professional.</p>
+        </div>
+    `;
+
+
+    document.getElementById("warning").innerHTML = `
+        <h3>When to Seek Medical Help</h3>
+        <p>Pay attention to concerns related to ${topic}. The following signs need professional assessment:</p>
+        <ul>
+            ${data.warnings.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <div class="content-box">
+            <strong>Emergency Reminder</strong>
+            <p>If a serious or sudden health concern occurs, contact local emergency services or go to an appropriate health facility. Do not wait for an online response.</p>
+        </div>
+    `;
+
+
+    document.getElementById("quiz").innerHTML = `
+        <h3>Knowledge Quiz – ${topic}</h3>
+
+        <div class="quiz-question">
+            <h3>${data.quiz.question}</h3>
+
+            ${data.quiz.options.map((option,index) => `
+                <label class="quiz-option">
+                    <input type="radio" name="maternalQuiz" value="${index}">
+                    ${option}
+                </label>
+            `).join("")}
+        </div>
+
+        <button class="quiz-submit" onclick="checkQuiz()">
+            Submit Answer
+        </button>
+
+        <div class="quiz-result" id="quizResult"></div>
+    `;
+
+
+    document.getElementById("faqs").innerHTML = `
+        <h3>Frequently Asked Questions – ${topic}</h3>
+
+        <div class="faq-list">
+            ${data.faqs.map(item => `
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ${item[0]}
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">${item[1]}</div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    document.querySelectorAll("#faqs .faq-question").forEach(button => {
+        button.addEventListener("click", function() {
+            this.parentElement.classList.toggle("open");
+        });
+    });
+
+
+    document.getElementById("sources").innerHTML = `
+        <h3>Verified Health Resources</h3>
+        <p>Use recognized health organizations for further reading. The topic information on this prototype page has not yet undergone a formal clinical review by HealthCare+.</p>
+
+        <div class="content-box">
+            <strong>World Health Organization (WHO)</strong>
+            <p>Global maternal health information and guidance.</p>
+            <a class="resource-link" href="https://www.who.int/health-topics/maternal-health" target="_blank" rel="noopener noreferrer">Visit WHO ↗</a>
+        </div>
+
+        <div class="content-box">
+            <strong>National Health Mission – India</strong>
+            <p>Indian public health programmes and maternal healthcare resources.</p>
+            <a class="resource-link" href="https://nhm.gov.in/" target="_blank" rel="noopener noreferrer">Visit NHM ↗</a>
+        </div>
+
+        <div class="content-box">
+            <strong>UNICEF</strong>
+            <p>Maternal and child health resources.</p>
+            <a class="resource-link" href="https://www.unicef.org/health/maternal-health" target="_blank" rel="noopener noreferrer">Visit UNICEF ↗</a>
+        </div>
+    `;
+
+}
+
+
+/* TAB SWITCHING */
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const target = this.dataset.tab;
+
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab-content").forEach(content => {
+            content.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        document.getElementById(target).classList.add("active");
+
+    });
+
+});
+
+
+/* QUIZ CHECK */
+
+function checkQuiz() {
+
+    const selected = document.querySelector('input[name="maternalQuiz"]:checked');
+
+    const result = document.getElementById("quizResult");
+
+    if (!selected) {
+        result.textContent = "Please select an answer first.";
+        return;
+    }
+
+    const topic = activeMaternalTopic || document.getElementById("detailTitle").textContent.replace(" – Learning Package","");
+    const quiz = maternalTopics[topic]?.quiz;
+    if (!quiz) return;
+
+    if (Number(selected.value) === quiz.answer) {
+        result.textContent = "Correct! " + quiz.explanation;
+    } else {
+        result.textContent = "Not quite. " + quiz.explanation;
+    }
+
+}
+
+
+/* CLOSE TOPIC */
+
+function closeTopic() {
+
+    document.getElementById("topicDetails").classList.remove("active");
+    document.body.style.overflow = "";
+
+}
+
+document.getElementById("topicDetails").addEventListener("click", event => {
+    if (event.target.id === "topicDetails") closeTopic();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.getElementById("topicDetails").classList.contains("active")) closeTopic();
+});
+
+
+/* GENERAL FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const current = this.parentElement;
+
+        document.querySelectorAll(".faq-item").forEach(item => {
+            if (item !== current) {
+                item.classList.remove("open");
+            }
+        });
+
+        current.classList.toggle("open");
+
+    });
+
+});
+
+
+</script>
+
+<script src="js/api-client.js"></script>
+<script src="js/translations-static.js"></script>
+<script src="js/language-client.js"></script>
+</body>
+</html>

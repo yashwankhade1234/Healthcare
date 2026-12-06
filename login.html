@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf4f5">
+  <title>Doctor Portal Login | HealthCare+</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{font-family:"DM Sans","Segoe UI",Arial,sans-serif;color:#183746;background:#f3f7f8;--teal:#087b86;--line:#dce7ea;--muted:#607783}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 5%,#e4f2f1 0,transparent 34%),#f3f7f8}
+    .login-container{width:min(900px,100%);min-height:480px;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 56px #18374618}
+    .login-info{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,52px);background:linear-gradient(145deg,#edf7f8,#e5f1f3);color:#1c4655}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:40px}.brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#0c7884;color:white;font-size:21px}.brand strong{font-size:20px}.brand strong span{color:#087b86}.brand small{display:block;margin-top:3px;color:#607783;font-size:11px}
+    .eyebrow{margin:0 0 9px;color:#087b86;font-size:10px;font-weight:800;letter-spacing:1.3px}.login-info h1{margin:0 0 12px;color:#194352;font-size:clamp(27px,4vw,37px);line-height:1.16;letter-spacing:-.035em}.login-info p{max-width:39ch;color:#516d78;font-size:14px;line-height:1.7}.info-list{margin-top:20px;color:#3d606d;font-size:12px;line-height:2.1}
+    .login-form-section{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,54px)}.login-form-section h2{margin:0 0 7px;color:#1a4352;font-size:27px}.subtitle{margin:0 0 28px;color:var(--muted);font-size:13px;line-height:1.6}.form-group{margin:0 0 18px}.form-group label{display:block;margin-bottom:7px;color:#31515e;font-size:12px;font-weight:700}.form-group input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#183746;font:inherit;font-size:14px}.form-group input:focus{outline:3px solid #087b861a;border-color:#087b86}.login-btn{width:100%;padding:13px;border:0;border-radius:10px;background:#087b86;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 18px #087b8624}.login-btn:hover{background:#096a74}.login-btn:disabled{opacity:.65;cursor:wait}#message{min-height:20px;margin:12px 0;color:#a34343;font-size:12px;line-height:1.5}.account-note{padding:12px 13px;border-radius:10px;background:#f1f7f7;color:#3e606b;font-size:11px;line-height:1.65}.login-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;padding-top:17px;border-top:1px solid #e7eef0;font-size:12px}.login-links a{color:#087782;font-weight:700;text-decoration:none}.login-links a:hover{text-decoration:underline}
+    @media(max-width:680px){body{padding:14px}.login-container{grid-template-columns:1fr;min-height:0}.login-info{padding:23px 24px}.brand{margin-bottom:22px}.login-info h1{font-size:27px}.info-list{display:none}.login-form-section{padding:26px 24px}}
+  </style>
+  <link rel="stylesheet" href="../css/polish.css">
+  <script src="../js/api-client.js"></script>
+</head>
+<body>
+  <main class="login-container">
+    <section class="login-info">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><span><strong>HealthCare<span>+</span></strong><small>Separate Doctor Portal</small></span></div>
+      <p class="eyebrow">HEALTHCARE PROFESSIONALS</p>
+      <h1>Care coordination, in one place.</h1>
+      <p>Review your appointment schedule, see camps organised by your hospital, and write prescriptions directly from a patient visit.</p>
+      <div class="info-list">✓ Role-protected doctor workspace<br>✓ Date and time based appointments<br>✓ Typed prescriptions saved to patient records</div>
+    </section>
+    <section class="login-form-section">
+      <h2>Doctor sign in</h2>
+      <p class="subtitle">Use your registered doctor account. Your session will stay active while you use the portal.</p>
+      <form id="doctorLoginForm">
+        <div class="form-group"><label for="identity">Email or username</label><input id="identity" name="identity" autocomplete="username" required></div>
+        <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="login-btn" id="loginButton" type="submit">Continue to Doctor Portal</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="login-links"><a href="signup.html">Doctor signup</a><a href="../hospital-portal/login.html">Hospital administrator</a><a href="../patient_login.html">Patient sign in</a><a href="../index.html">Main website</a></div>
+    </section>
+  </main>
+  <script>
+    // Keep this page available to switch from another role into a doctor account.
+    fetch("/api/auth/me", { credentials: "same-origin", headers: { "X-HealthCare-Portal": "doctor" } }).then(response => response.ok ? window.healthcareReadJson(response, "Doctor session") : null).then(session => {
+      if (session?.role === "doctor") location.replace("/doctor-portal/dashboard.html");
+      else if (session?.role) {
+        document.getElementById("message").textContent = `A ${session.role} account is active in this browser. Sign in with doctor credentials to switch to the Doctor Portal.`;
+      }
+    }).catch(() => {});
+    document.getElementById("doctorLoginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = document.getElementById("loginButton"), message = document.getElementById("message");
+      button.disabled = true; message.textContent = "Signing in…";
+      try {
+        const response = await fetch("/api/auth/login", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-HealthCare-Portal": "doctor" }, body: JSON.stringify({ identity: document.getElementById("identity").value.trim(), password: document.getElementById("password").value, role: "doctor" }) });
+        const result = await window.healthcareReadJson(response, "Doctor login");
+        if (!response.ok) throw new Error(result.error || "Unable to sign in.");
+        message.style.color = "#13805f"; message.textContent = "Signed in. Opening your dashboard…";
+        location.replace("/doctor-portal/dashboard.html");
+      } catch (error) {
+        message.textContent = error.message.includes("Failed to fetch") ? "Run .\\Start-HealthCare.bat from Prototype, then use the browser tab it opens." : error.message;
+      } finally { button.disabled = false; }
+    });
+  </script>
+  <script src="../js/translations-static.js"></script>
+  <script src="../js/language-client.js"></script>
+</body>
+</html>

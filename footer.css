@@ -1,0 +1,75 @@
+/* One compact footer layout shared across the prototype pages. */
+footer.site-footer-compact,
+footer.hc-compact-footer {
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 10px clamp(18px, 5vw, 76px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    background: #174b5d !important;
+    color: #e2eff1 !important;
+    text-align: left !important;
+    font-family: 'DM Sans', sans-serif;
+}
+footer.site-footer-compact .footer-brand,
+footer.site-footer-compact .hc-footer-home,
+footer.hc-compact-footer .footer-brand,
+footer.hc-compact-footer .hc-footer-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    white-space: nowrap;
+    font-size: 13px;
+}
+footer.site-footer-compact .footer-brand i,
+footer.site-footer-compact .hc-footer-home i,
+footer.hc-compact-footer .footer-brand i,
+footer.hc-compact-footer .hc-footer-home i { color: #b5e2df; }
+footer.site-footer-compact .footer-brand strong,
+footer.site-footer-compact .hc-footer-home strong,
+footer.hc-compact-footer .footer-brand strong,
+footer.hc-compact-footer .hc-footer-home strong { color: #fff; font-size: 13px; }
+footer.site-footer-compact .footer-links,
+footer.site-footer-compact .hc-footer-links,
+footer.hc-compact-footer .footer-links,
+footer.hc-compact-footer .hc-footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+footer.site-footer-compact .footer-links a,
+footer.site-footer-compact .hc-footer-links a,
+footer.hc-compact-footer .footer-links a,
+footer.hc-compact-footer .hc-footer-links a {
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: #e2eff1;
+    font-size: 11px;
+}
+footer.site-footer-compact .footer-links a:hover,
+footer.site-footer-compact .hc-footer-links a:hover,
+footer.hc-compact-footer .footer-links a:hover,
+footer.hc-compact-footer .hc-footer-links a:hover { background: #286176; color: #fff; }
+footer.site-footer-compact .footer-copyright,
+footer.site-footer-compact .hc-footer-copyright,
+footer.hc-compact-footer .footer-copyright,
+footer.hc-compact-footer .hc-footer-copyright {
+    margin: 0;
+    color: #c3d9df;
+    font-size: 10px;
+    white-space: nowrap;
+}
+@media (max-width: 700px) {
+    footer.site-footer-compact,
+    footer.hc-compact-footer { justify-content: center !important; gap: 6px 14px; }
+    footer.site-footer-compact .footer-copyright,
+    footer.site-footer-compact .hc-footer-copyright,
+    footer.hc-compact-footer .footer-copyright,
+    footer.hc-compact-footer .hc-footer-copyright { width: 100%; text-align: center !important; }
+}

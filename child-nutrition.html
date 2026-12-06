@@ -1,0 +1,2098 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#23845c">
+
+<title>Child Nutrition | HealthCare+</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/footer.css">
+
+<style>
+:root {
+    --primary: #23845c;
+    --primary-dark: #175e42;
+    --light: #eaf7ef;
+    --background: #f6faf7;
+    --white: #ffffff;
+    --text: #20362b;
+    --muted: #718178;
+    --border: #e3eee7;
+    --shadow: 0 5px 20px rgba(30,80,50,0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.logo i {
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.back-btn {
+    background: var(--light);
+    color: var(--primary-dark);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 24px 50px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,#175e42,#36a978);
+    border-radius: 20px;
+    padding: 37px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.16);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(26px,4vw,38px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #e7fff0;
+}
+
+.hero-icon {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 125px;
+    color: rgba(255,255,255,0.14);
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 34px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* INTRO */
+
+.intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.intro-icon {
+    min-width: 50px;
+    height: 50px;
+    background: var(--light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.intro-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.intro-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* AGE GROUPS */
+
+.age-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+}
+
+.age-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.25s;
+}
+
+.age-card:hover,
+.topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: #b6ddc4;
+}
+
+.age-icon,
+.topic-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.age-card h3,
+.topic-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.age-card p,
+.topic-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.age-card span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* TOPICS */
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.topic-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px;
+    transition: 0.25s;
+}
+
+.topic-card button {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 13px;
+}
+
+/* NUTRIENTS */
+
+.nutrient-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.nutrient-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 17px;
+    text-align: center;
+}
+
+.nutrient-card i {
+    font-size: 23px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.nutrient-card h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.nutrient-card p {
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* CARE */
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.care-card {
+    display: flex;
+    gap: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.care-card i {
+    min-width: 38px;
+    height: 38px;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+
+.care-card h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.care-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* DETAIL VIEW */
+
+.detail-view {
+    display: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-top: 30px;
+    scroll-margin-top: 90px;
+}
+
+.detail-view.active {
+    display: block;
+}
+
+.detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-top h2 {
+    font-size: 20px;
+}
+
+.close-btn {
+    border: none;
+    background: var(--light);
+    color: var(--primary-dark);
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* LEARNING TABS */
+
+.learning-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px 0 13px;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+}
+
+.tab-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.tab-panel {
+    display: none;
+    padding: 22px 4px 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.tab-panel h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin: 15px 0 7px;
+}
+
+.tab-panel h3:first-child {
+    margin-top: 0;
+}
+
+.tab-panel ul,
+.tab-panel ol {
+    padding-left: 21px;
+    margin: 8px 0 13px;
+}
+
+.tab-panel li {
+    margin-bottom: 6px;
+}
+
+.info-highlight {
+    background: var(--light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 13px 0;
+    color: var(--primary-dark);
+}
+
+.learning-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.learning-action:hover {
+    background: var(--primary-dark);
+}
+
+/* VIDEO */
+
+.video-resource {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-top: 12px;
+    background: #fff;
+}
+
+.video-resource > i {
+    font-size: 27px;
+    color: #d34b4b;
+}
+
+.video-resource h4 {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.video-resource p {
+    font-size: 10px;
+}
+
+.video-resource a {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+/* QUIZ */
+
+.quiz-box {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.quiz-question {
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 11px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary);
+}
+
+.quiz-option.correct {
+    background: #e6f7eb;
+    border-color: #23845c;
+}
+
+.quiz-option.wrong {
+    background: #fff0ef;
+    border-color: #d45b52;
+}
+
+.quiz-feedback {
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* FAQ */
+
+.faq-list {
+    display: grid;
+    gap: 10px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.faq-question i {
+    color: var(--primary);
+    transition: 0.2s;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
+
+/* SOURCES */
+
+.source-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+}
+
+.source-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.source-card i {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.source-card h3 {
+    font-size: 11px;
+}
+
+.source-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+    margin-top: 28px;
+    background: #fff8e8;
+    border: 1px solid #f0e4c6;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.disclaimer i {
+    color: #b58b2d;
+    font-size: 18px;
+}
+
+.disclaimer h3 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.disclaimer p {
+    color: #786b4c;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #174b36;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .age-grid,
+    .nutrient-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .topic-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .source-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: 62px;
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo i {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .back-btn {
+        font-size: 10px;
+        padding: 9px 10px;
+    }
+
+    .container {
+        padding: 18px 13px 35px;
+    }
+
+    .hero {
+        padding: 25px 19px;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        max-width: 260px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        max-width: 260px;
+    }
+
+    .hero-icon {
+        font-size: 65px;
+        right: 10px;
+        top: auto;
+        bottom: 10px;
+        transform: none;
+    }
+
+    .section {
+        margin-top: 26px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .intro-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .intro-icon {
+        min-width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .intro-card h3 {
+        font-size: 13px;
+    }
+
+    .intro-card p {
+        font-size: 10px;
+    }
+
+    .age-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .age-card {
+        padding: 14px 12px;
+    }
+
+    .age-card h3 {
+        font-size: 11px;
+    }
+
+    .age-card p {
+        font-size: 9px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .topic-card {
+        padding: 15px;
+    }
+
+    .nutrient-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .care-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .care-card {
+        padding: 13px;
+    }
+
+    .detail-view {
+        padding: 15px;
+    }
+
+    .detail-top h2 {
+        font-size: 15px;
+    }
+
+    .tab-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .tab-panel {
+        font-size: 11px;
+    }
+
+    .disclaimer {
+        padding: 13px;
+    }
+}
+/* Consistent floating cards and easier reading in every child-nutrition module */
+.age-card, .topic-card, .nutrient-card, .care-card, .info-highlight, .faq-item {
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(25, 67, 47, .055);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.age-card:hover, .topic-card:hover, .nutrient-card:hover, .care-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(25, 67, 47, .10);
+}
+.tab-panel { font-size:14px; line-height:1.75; max-width:780px; }
+.tab-panel h3 { font-size:17px; line-height:1.35; }
+.tab-panel li { margin-bottom:9px; }
+.learning-kicker { display:inline-flex; margin-bottom:9px; color:var(--primary); font-size:10px; font-weight:800; letter-spacing:.1em; }
+.learning-lead { max-width:68ch; color:var(--muted); line-height:1.7; }
+.detail-view {
+    position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center;
+    width:100%; height:100%; max-width:none; margin:0; padding:22px; overflow:auto;
+    background:rgba(20, 30, 38, .48); border:0; border-radius:0; scroll-margin:0;
+}
+.detail-view.active { display:flex; }
+.detail-panel { width:min(1040px,100%); max-height:88vh; overflow:auto; background:#fff; border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:0 24px 70px rgba(15,24,35,.24); }
+@media(max-width:640px) { .detail-view { padding:10px; } .detail-panel { max-height:92vh; padding:15px; border-radius:16px; } }
+ </style>
+<link rel="stylesheet" href="css/polish.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        HealthCare+
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medical-camps.html">Medical Camps</a>
+        <a href="verified-information.html">Verified Information</a>
+        <a href="maternal-health.html">Maternal Health</a>
+        <a href="child-nutrition.html" class="active">Child Nutrition</a>
+    </nav>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <i class="fa-solid fa-apple-whole"></i>
+                CHILD NUTRITION AWARENESS
+            </div>
+
+            <h1>Child Nutrition & Healthy Growth</h1>
+
+            <p>
+                Explore balanced nutrition, healthy feeding practices,
+                childhood development and age-appropriate nutrition
+                through educational health information.
+            </p>
+
+        </div>
+
+        <i class="fa-solid fa-child-reaching hero-icon"></i>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Understanding Child Nutrition</h2>
+                <p>Why nutrition matters during childhood.</p>
+            </div>
+        </div>
+
+        <div class="intro-card">
+
+            <div class="intro-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <div>
+                <h3>Building a Healthy Foundation</h3>
+
+                <p>
+                    Child nutrition plays an important role in physical
+                    growth, brain development, immunity and overall
+                    well-being. Children's nutritional needs change
+                    as they grow. Providing suitable food, maintaining
+                    hygiene and monitoring growth can help support
+                    healthy development.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGE GROUPS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Nutrition by Age Group</h2>
+                <p>Explore nutrition topics for different stages.</p>
+            </div>
+        </div>
+
+        <div class="age-grid">
+
+            <button class="age-card" onclick="openTopic('Infants: 0–6 Months')">
+                <div class="age-icon"><i class="fa-solid fa-baby"></i></div>
+                <h3>0–6 Months</h3>
+                <p>Early infant feeding and breastfeeding awareness.</p>
+                <span>Explore →</span>
+            </button>
+
+            <button class="age-card" onclick="openTopic('Infants: 6–12 Months')">
+                <div class="age-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                <h3>6–12 Months</h3>
+                <p>Complementary feeding and food introduction.</p>
+                <span>Explore →</span>
+            </button>
+
+            <button class="age-card" onclick="openTopic('Young Children: 1–3 Years')">
+                <div class="age-icon"><i class="fa-solid fa-child"></i></div>
+                <h3>1–3 Years</h3>
+                <p>Nutrition for toddlers and healthy food habits.</p>
+                <span>Explore →</span>
+            </button>
+
+            <button class="age-card" onclick="openTopic('Children: 3–5 Years')">
+                <div class="age-icon"><i class="fa-solid fa-children"></i></div>
+                <h3>3–5 Years</h3>
+                <p>Food variety and nutrition for growing children.</p>
+                <span>Explore →</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANT TOPICS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Important Nutrition Topics</h2>
+                <p>Select a topic to explore its complete learning section.</p>
+            </div>
+        </div>
+
+        <div class="topic-grid">
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-person-breastfeeding"></i></div>
+                <h3>Breastfeeding Awareness</h3>
+                <p>Understand recommended infant feeding practices and breastfeeding support.</p>
+                <button onclick="openTopic('Breastfeeding Awareness')">Explore Topic →</button>
+            </article>
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                <h3>Complementary Feeding</h3>
+                <p>Learn about introducing suitable foods alongside breast milk at the appropriate age.</p>
+                <button onclick="openTopic('Complementary Feeding')">Explore Topic →</button>
+            </article>
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-carrot"></i></div>
+                <h3>Balanced Diet</h3>
+                <p>Understand food variety and balanced meals for children's development.</p>
+                <button onclick="openTopic('Balanced Diet')">Explore Topic →</button>
+            </article>
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                <h3>Growth Monitoring</h3>
+                <p>Learn how healthcare professionals monitor children's growth over time.</p>
+                <button onclick="openTopic('Growth Monitoring')">Explore Topic →</button>
+            </article>
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3>Micronutrients</h3>
+                <p>Explore the role of important vitamins and minerals in child development.</p>
+                <button onclick="openTopic('Micronutrients')">Explore Topic →</button>
+            </article>
+
+            <article class="topic-card">
+                <div class="topic-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <h3>Healthy Feeding Habits</h3>
+                <p>Understand responsive feeding and positive mealtime practices.</p>
+                <button onclick="openTopic('Healthy Feeding Habits')">Explore Topic →</button>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ESSENTIAL NUTRIENTS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Essential Nutrients</h2>
+                <p>Important nutrients and their general roles.</p>
+            </div>
+        </div>
+
+        <div class="nutrient-grid">
+
+            <div class="nutrient-card">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h3>Protein</h3>
+                <p>Supports growth and tissue development.</p>
+            </div>
+
+            <div class="nutrient-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Carbohydrates</h3>
+                <p>Provide energy for everyday activities.</p>
+            </div>
+
+            <div class="nutrient-card">
+                <i class="fa-solid fa-bone"></i>
+                <h3>Calcium</h3>
+                <p>Supports healthy bones and teeth.</p>
+            </div>
+
+            <div class="nutrient-card">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>Iron</h3>
+                <p>Helps the body make healthy red blood cells.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HEALTHY PRACTICES -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Healthy Feeding Practices</h2>
+                <p>Important habits for parents and caregivers.</p>
+            </div>
+        </div>
+
+        <div class="care-grid">
+
+            <div class="care-card">
+                <i class="fa-solid fa-utensils"></i>
+                <div>
+                    <h3>Offer Food Variety</h3>
+                    <p>Include a variety of suitable foods according to the child's age and needs.</p>
+                </div>
+            </div>
+
+            <div class="care-card">
+                <i class="fa-solid fa-hand-sparkles"></i>
+                <div>
+                    <h3>Maintain Food Hygiene</h3>
+                    <p>Practice safe food preparation, clean hands and safe food storage.</p>
+                </div>
+            </div>
+
+            <div class="care-card">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h3>Age-Appropriate Feeding</h3>
+                    <p>Choose food textures and feeding practices appropriate for the child's age.</p>
+                </div>
+            </div>
+
+            <div class="care-card">
+                <i class="fa-solid fa-user-doctor"></i>
+                <div>
+                    <h3>Regular Growth Checkups</h3>
+                    <p>Discuss growth and nutrition concerns with qualified healthcare professionals.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOPIC LEARNING CENTER -->
+
+    <section class="detail-view" id="topicDetails" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-panel">
+
+        <div class="detail-top">
+            <h2 id="detailTitle">Child Nutrition Learning Center</h2>
+
+            <button class="close-btn" onclick="closeTopic()">
+                <i class="fa-solid fa-xmark"></i> Close
+            </button>
+        </div>
+
+        <div class="learning-tabs" id="learningTabs">
+
+            <button class="tab-btn active" data-tab="information">Overview</button>
+            <button class="tab-btn" data-tab="facts">Facts & Myths</button>
+            <button class="tab-btn" data-tab="lesson">Learning Session</button>
+            <button class="tab-btn" data-tab="video">Video Learning</button>
+            <button class="tab-btn" data-tab="care">Prevention & Care</button>
+            <button class="tab-btn" data-tab="warning">Warning Signs</button>
+            <button class="tab-btn" data-tab="quiz">Knowledge Quiz</button>
+            <button class="tab-btn" data-tab="faqs">FAQs</button>
+            <button class="tab-btn" data-tab="sources">Verified Sources</button>
+
+        </div>
+
+        <div id="learningContent">
+
+            <div class="tab-panel active" id="information"></div>
+            <div class="tab-panel" id="facts"></div>
+            <div class="tab-panel" id="lesson"></div>
+            <div class="tab-panel" id="video"></div>
+            <div class="tab-panel" id="care"></div>
+            <div class="tab-panel" id="warning"></div>
+            <div class="tab-panel" id="quiz"></div>
+            <div class="tab-panel" id="faqs"></div>
+            <div class="tab-panel" id="sources"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about child nutrition.</p>
+            </div>
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Why is child nutrition important?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Good nutrition supports children's growth, development,
+                    learning and overall health.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    When should complementary foods be introduced?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    The World Health Organization recommends introducing
+                    complementary foods at around 6 months of age while
+                    continuing breastfeeding.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Why is growth monitoring important?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Growth monitoring helps healthcare professionals assess
+                    a child's growth pattern and identify concerns that may
+                    need further attention.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Where can parents get nutrition guidance?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Parents and caregivers can seek guidance from qualified
+                    healthcare professionals, nutrition specialists and
+                    recognized public health services.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRUSTED SOURCES -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Trusted Nutrition Resources</h2>
+                <p>Official child health and nutrition references.</p>
+            </div>
+        </div>
+
+        <div class="source-grid">
+
+            <a class="source-card"
+               href="https://www.who.int/health-topics/child-health"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-globe"></i>
+                <div>
+                    <h3>World Health Organization</h3>
+                    <p>Child health and nutrition information</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://www.unicef.org/nutrition"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-children"></i>
+                <div>
+                    <h3>UNICEF Nutrition</h3>
+                    <p>Child nutrition resources</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://nhm.gov.in/"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-hospital"></i>
+                <div>
+                    <h3>National Health Mission</h3>
+                    <p>Indian public health programmes</p>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+            <h3>Health Information Disclaimer</h3>
+
+            <p>
+                This page provides general educational information only.
+                It is not a substitute for professional medical or
+                nutritional advice. Children's nutritional needs vary
+                by age and individual circumstances. Consult a qualified
+                healthcare professional for personalized guidance.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer-compact">
+    <a class="footer-brand" href="index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>HealthCare+</strong></a>
+    <nav class="footer-links" aria-label="Quick links"><a href="index.html">Home</a><a href="index.html#health-awareness">Health Awareness</a><a href="medical-camps.html">Medical Camps</a></nav>
+    <span class="footer-copyright">© 2026 HealthCare+. All rights reserved.</span>
+</footer>
+
+
+<script>
+
+/* CHILD NUTRITION TOPIC CONTENT */
+
+const topicData = {
+
+    "Infants: 0–6 Months": {
+        description: "Early infant nutrition focuses on breastfeeding support, safe feeding and monitoring the baby's development.",
+        information: [
+            "The World Health Organization recommends exclusive breastfeeding for the first 6 months of life.",
+            "Exclusive breastfeeding means giving breast milk without other foods or drinks, including water, unless medically indicated.",
+            "Breast milk provides nutrients and protective factors that support infant health.",
+            "Some babies may need additional medical or feeding support. A healthcare professional can guide families according to individual needs."
+        ],
+        myth: [
+            ["Myth: Babies need water during the first six months.", "Fact: Exclusive breastfeeding generally provides the fluids a healthy infant needs, including in hot weather."],
+            ["Myth: Every baby follows exactly the same feeding pattern.", "Fact: Feeding patterns can differ. Seek professional guidance if there are concerns about feeding or growth."]
+        ],
+        care: [
+            "Support breastfeeding and seek skilled help if feeding is difficult.",
+            "Wash hands before handling the baby or feeding equipment.",
+            "Follow healthcare professional guidance if breast milk substitutes are needed.",
+            "Attend recommended infant health and growth checkups."
+        ],
+        warning: [
+            "Baby is unable to feed or repeatedly refuses feeds.",
+            "Baby appears unusually sleepy, weak or difficult to wake.",
+            "Signs of dehydration, such as noticeably fewer wet nappies.",
+            "Breathing difficulty, fever or other signs of serious illness."
+        ],
+        quiz: {
+            question: "What does exclusive breastfeeding mean during the first six months?",
+            options: ["Breast milk only, unless medically indicated otherwise", "Breast milk and fruit juice", "Breast milk and water"],
+            answer: 0,
+            explanation: "Exclusive breastfeeding means breast milk only, with medicines or supplements when medically indicated."
+        },
+        faq: [
+            ["How long is exclusive breastfeeding recommended?", "The WHO recommends exclusive breastfeeding for the first six months."],
+            ["Can parents ask for breastfeeding support?", "Yes. Healthcare professionals and trained breastfeeding counsellors can provide support."]
+        ],
+    },
+
+    "Infants: 6–12 Months": {
+        description: "This stage introduces complementary foods while breastfeeding continues.",
+        information: [
+            "Around 6 months, an infant's energy and nutrient needs begin to exceed what breast milk alone provides.",
+            "Complementary foods should be introduced gradually while breastfeeding continues.",
+            "Begin with suitable soft foods and gradually increase variety and texture as the child develops.",
+            "Include a variety of nutrient-rich foods, such as pulses, vegetables, fruits, cereals and suitable animal-source foods where used.",
+            "Always consider the child's developmental readiness and seek professional advice when needed."
+        ],
+        myth: [
+            ["Myth: Breastfeeding should stop as soon as solid foods begin.", "Fact: Complementary foods are introduced alongside continued breastfeeding."],
+            ["Myth: Babies should eat only thin liquids.", "Fact: Food texture should gradually progress according to the child's development and ability."]
+        ],
+        care: [
+            "Introduce age-appropriate foods around 6 months.",
+            "Offer a variety of nutrient-rich foods.",
+            "Use clean utensils and safe drinking water.",
+            "Keep the baby seated upright and supervise every meal.",
+            "Avoid foods that may cause choking, such as whole nuts and hard food pieces."
+        ],
+        warning: [
+            "Repeated difficulty swallowing or feeding.",
+            "Frequent vomiting or persistent diarrhoea.",
+            "Poor feeding or concerns about weight gain.",
+            "Possible allergic reaction, especially breathing difficulty or swelling, requires urgent medical help."
+        ],
+        quiz: {
+            question: "When are complementary foods generally introduced?",
+            options: ["At around 6 months", "At 1 month", "Only after 2 years"],
+            answer: 0,
+            explanation: "Complementary foods are generally introduced at around 6 months while breastfeeding continues."
+        },
+        faq: [
+            ["Should breastfeeding continue after 6 months?", "Yes. Complementary feeding is introduced alongside continued breastfeeding."],
+            ["What type of food can be introduced?", "Suitable soft, nutrient-rich foods can be introduced gradually according to the child's development."]
+        ],
+    },
+
+    "Young Children: 1–3 Years": {
+        description: "Toddlers need varied, age-appropriate meals and supportive feeding routines.",
+        information: [
+            "Children aged 1–3 years experience rapid physical, social and developmental changes.",
+            "A varied diet helps provide energy, protein, vitamins and minerals.",
+            "Suitable foods may include cereals, pulses, vegetables, fruits, dairy products and other locally available nutritious foods.",
+            "Appetite may vary from day to day. A calm and supportive feeding environment is helpful.",
+            "Food size and texture should be appropriate to reduce choking risks."
+        ],
+        myth: [
+            ["Myth: A toddler must finish every item on the plate.", "Fact: Caregivers can offer suitable foods and let children respond to hunger and fullness cues."],
+            ["Myth: Only expensive foods are nutritious.", "Fact: Many affordable local foods, including pulses, seasonal vegetables and fruits, can contribute to a balanced diet."]
+        ],
+        care: [
+            "Offer varied foods from different food groups.",
+            "Maintain regular meal and snack routines.",
+            "Encourage self-feeding with safe, suitable foods.",
+            "Avoid forcing or punishing children during meals.",
+            "Limit sugary drinks and highly processed foods."
+        ],
+        warning: [
+            "Persistent refusal of most foods or fluids.",
+            "Difficulty chewing or swallowing.",
+            "Concerns about growth or developmental progress.",
+            "Repeated diarrhoea, vomiting or signs of dehydration."
+        ],
+        quiz: {
+            question: "What is a helpful feeding approach for toddlers?",
+            options: ["Force the child to finish every meal", "Offer varied foods in a calm environment", "Give only sweet foods"],
+            answer: 1,
+            explanation: "A calm environment and varied age-appropriate foods support healthy feeding habits."
+        },
+        faq: [
+            ["Is it normal for toddler appetite to change?", "Appetite can vary. Persistent feeding difficulties or growth concerns should be discussed with a healthcare professional."],
+            ["Should toddlers be encouraged to self-feed?", "Yes, when offered safe, age-appropriate foods with adult supervision."]
+        ],
+    },
+
+    "Children: 3–5 Years": {
+        description: "Preschool nutrition supports learning, activity, growth and the development of healthy food habits.",
+        information: [
+            "Children aged 3–5 years need a variety of foods to support their growth and daily activities.",
+            "A balanced diet includes suitable portions from different food groups.",
+            "Fruits and vegetables provide fibre, vitamins and minerals.",
+            "Protein-rich foods support growth and tissue development.",
+            "Healthy eating habits developed during childhood can influence future food choices."
+        ],
+        myth: [
+            ["Myth: Children need sugary drinks for energy.", "Fact: Water and nutritious foods are better everyday choices."],
+            ["Myth: Vegetables are not important if a child eats fruit.", "Fact: Both fruits and vegetables provide different nutrients and should be included."]
+        ],
+        care: [
+            "Offer a variety of foods and colours.",
+            "Encourage water instead of sugary drinks.",
+            "Create a regular and relaxed mealtime routine.",
+            "Involve children in age-appropriate food selection.",
+            "Continue regular health and growth checkups."
+        ],
+        warning: [
+            "Persistent poor appetite with growth concerns.",
+            "Difficulty chewing or swallowing.",
+            "Frequent illness or unusual tiredness.",
+            "Noticeable changes in eating habits that persist."
+        ],
+        quiz: {
+            question: "Which is a healthy everyday drink choice for children?",
+            options: ["Sugary soft drinks", "Water", "Energy drinks"],
+            answer: 1,
+            explanation: "Water is a suitable everyday drink choice for children."
+        },
+        faq: [
+            ["How can children learn healthy food habits?", "Caregivers can model healthy eating, offer variety and create positive mealtime routines."],
+            ["Should children be forced to eat vegetables?", "Avoid force. Offer vegetables in different suitable forms and encourage a positive experience."]
+        ],
+    },
+
+    "Breastfeeding Awareness": {
+        description: "Breastfeeding awareness helps families understand infant feeding recommendations and where to find support.",
+        information: [
+            "Breastfeeding provides nutrition and protective factors for infants.",
+            "The WHO recommends exclusive breastfeeding for the first 6 months.",
+            "After complementary foods are introduced, breastfeeding can continue up to 2 years or beyond.",
+            "Breastfeeding experiences differ. Skilled support can help with positioning, attachment and feeding concerns.",
+            "When breastfeeding is not possible or additional feeding is needed, healthcare professionals can guide families safely."
+        ],
+        myth: [
+            ["Myth: Breastfeeding is always easy and requires no support.", "Fact: Some parents need practical and professional support."],
+            ["Myth: Breastfeeding must stop when complementary foods begin.", "Fact: Breastfeeding can continue alongside complementary foods."]
+        ],
+        care: [
+            "Seek skilled support if feeding is painful or difficult.",
+            "Learn about comfortable positioning and effective attachment.",
+            "Follow professional advice about medicines and breastfeeding.",
+            "Avoid giving unnecessary feeds or supplements without appropriate guidance."
+        ],
+        warning: [
+            "Baby is not feeding effectively.",
+            "Baby has fewer wet nappies than expected.",
+            "Baby appears unusually weak or difficult to wake.",
+            "Parent has fever, severe breast pain or other concerning symptoms."
+        ],
+        quiz: {
+            question: "What does the WHO recommend for exclusive breastfeeding?",
+            options: ["First 6 months", "First 2 weeks", "Only the first month"],
+            answer: 0,
+            explanation: "The WHO recommends exclusive breastfeeding for the first six months."
+        },
+        faq: [
+            ["Can breastfeeding continue after 6 months?", "Yes. Breastfeeding can continue alongside complementary foods."],
+            ["Where can families get support?", "A qualified healthcare professional or trained breastfeeding counsellor can provide support."]
+        ],
+    },
+
+    "Complementary Feeding": {
+        description: "Complementary feeding introduces suitable foods when breast milk alone is no longer sufficient to meet an infant's nutritional needs.",
+        information: [
+            "Complementary feeding generally begins at around 6 months.",
+            "Breastfeeding should continue alongside complementary foods.",
+            "Food variety, texture and meal frequency should progress according to the child's age and development.",
+            "Include nutrient-rich foods from different food groups.",
+            "Safe preparation, storage and feeding practices are essential."
+        ],
+        myth: [
+            ["Myth: Complementary foods should replace breast milk immediately.", "Fact: They are introduced alongside continued breastfeeding."],
+            ["Myth: Babies should be given the same food texture at every age.", "Fact: Texture should progress as the child's feeding skills develop."]
+        ],
+        care: [
+            "Introduce suitable foods around 6 months.",
+            "Start with safe, soft textures and progress gradually.",
+            "Offer a variety of nutrient-rich foods.",
+            "Supervise children during every meal.",
+            "Maintain clean hands, utensils and food preparation surfaces."
+        ],
+        warning: [
+            "Repeated choking or difficulty swallowing.",
+            "Persistent vomiting or diarrhoea.",
+            "Poor feeding or concerns about growth.",
+            "Signs of an allergic reaction."
+        ],
+        quiz: {
+            question: "What should happen when complementary foods are introduced?",
+            options: ["Breastfeeding must stop", "Breastfeeding can continue", "Only juice should be given"],
+            answer: 1,
+            explanation: "Complementary foods are introduced while breastfeeding continues."
+        },
+        faq: [
+            ["Why are complementary foods needed?", "Around 6 months, infants need additional nutrients and energy beyond breast milk alone."],
+            ["Should food texture change over time?", "Yes. Food texture should progress according to the child's developmental abilities."]
+        ],
+    },
+
+    "Balanced Diet": {
+        description: "A balanced diet provides a variety of foods that contribute to children's energy, growth and development.",
+        information: [
+            "Children need different nutrients for growth, energy and normal body functions.",
+            "A varied diet can include cereals, pulses, vegetables, fruits, dairy products and other suitable protein sources.",
+            "Protein supports tissue growth and repair.",
+            "Carbohydrates provide energy, while healthy fats contribute to development.",
+            "Vitamins, minerals and fibre are important for overall health."
+        ],
+        myth: [
+            ["Myth: A balanced diet requires expensive foods.", "Fact: Affordable local foods can provide a range of important nutrients."],
+            ["Myth: One food can provide every nutrient a child needs.", "Fact: Variety across food groups helps provide different nutrients."]
+        ],
+        care: [
+            "Offer different food groups across meals.",
+            "Include fruits and vegetables regularly.",
+            "Choose suitable protein-rich foods.",
+            "Provide safe drinking water.",
+            "Limit foods high in added sugar and excess salt."
+        ],
+        warning: [
+            "Persistent poor appetite.",
+            "Concerns about slow growth or weight changes.",
+            "Unusual tiredness or weakness.",
+            "Repeated digestive problems."
+        ],
+        quiz: {
+            question: "What is an important feature of a balanced diet?",
+            options: ["Eating only one food group", "Eating a variety of suitable foods", "Avoiding all vegetables"],
+            answer: 1,
+            explanation: "A variety of suitable foods helps provide different nutrients."
+        },
+        faq: [
+            ["Does a balanced diet mean eating the same foods daily?", "No. Food variety helps children receive different nutrients."],
+            ["Are local foods suitable for a balanced diet?", "Many affordable local foods can contribute to a nutritious diet."]
+        ],
+    },
+
+    "Growth Monitoring": {
+        description: "Growth monitoring helps assess a child's development over time and identify concerns that may need attention.",
+        information: [
+            "Growth monitoring involves measuring and reviewing a child's growth over time.",
+            "Healthcare professionals may record weight, length or height and other measurements.",
+            "Growth charts help compare a child's growth pattern with recognized standards.",
+            "A single measurement does not always explain a child's overall health.",
+            "Growth results should be interpreted by trained healthcare professionals."
+        ],
+        myth: [
+            ["Myth: Every child must have exactly the same height and weight.", "Fact: Growth varies. Professionals assess patterns using age-appropriate standards."],
+            ["Myth: One measurement gives a complete picture.", "Fact: Repeated measurements over time are more useful."]
+        ],
+        care: [
+            "Attend recommended child health checkups.",
+            "Keep growth records and health documents.",
+            "Discuss changes in growth patterns with healthcare professionals.",
+            "Follow recommended immunization and child health services.",
+            "Provide age-appropriate nutrition and care."
+        ],
+        warning: [
+            "Healthcare professional identifies poor growth or faltering growth.",
+            "Unexpected changes in weight or height pattern.",
+            "Persistent feeding difficulties.",
+            "Developmental concerns that need assessment."
+        ],
+        quiz: {
+            question: "Why are repeated growth measurements useful?",
+            options: ["They show growth patterns over time", "They predict every future illness", "They replace medical checkups"],
+            answer: 0,
+            explanation: "Repeated measurements help professionals understand a child's growth pattern over time."
+        },
+        faq: [
+            ["Why are growth charts used?", "They help healthcare professionals assess growth patterns using recognized standards."],
+            ["Can one measurement identify every growth problem?", "No. Measurements over time and clinical assessment provide more useful information."]
+        ],
+    },
+
+    "Micronutrients": {
+        description: "Micronutrients such as vitamins and minerals are needed in small amounts but play important roles in child health.",
+        information: [
+            "Iron helps the body produce haemoglobin and supports normal development.",
+            "Vitamin A supports vision and immune function.",
+            "Vitamin D helps the body absorb calcium and supports bone health.",
+            "Calcium contributes to the development of bones and teeth.",
+            "A varied diet helps provide many micronutrients. Some children may need supplements based on professional advice."
+        ],
+        myth: [
+            ["Myth: More vitamins always mean better health.", "Fact: Excess amounts of some vitamins and minerals can be harmful."],
+            ["Myth: Supplements are necessary for every child.", "Fact: Supplement needs depend on age, diet, health and professional guidance."]
+        ],
+        care: [
+            "Offer varied nutrient-rich foods.",
+            "Include suitable sources of iron and calcium.",
+            "Follow national child health and supplementation guidance.",
+            "Do not give high-dose supplements without professional advice.",
+            "Discuss suspected deficiencies with a healthcare professional."
+        ],
+        warning: [
+            "Persistent tiredness or weakness.",
+            "Pale appearance or concerns about possible anaemia.",
+            "Poor growth or feeding difficulties.",
+            "Symptoms that may indicate a nutritional deficiency should be assessed professionally."
+        ],
+        quiz: {
+            question: "Which nutrient helps the body produce haemoglobin?",
+            options: ["Iron", "Sugar", "Water"],
+            answer: 0,
+            explanation: "Iron is needed for haemoglobin production in red blood cells."
+        },
+        faq: [
+            ["Why is iron important?", "Iron helps the body produce haemoglobin, which carries oxygen in the blood."],
+            ["Should children take vitamin supplements without advice?", "No. Supplementation should follow age-appropriate professional or public health guidance."]
+        ],
+    },
+
+    "Healthy Feeding Habits": {
+        description: "Positive feeding habits help children develop a healthy relationship with food.",
+        information: [
+            "Responsive feeding means noticing and responding appropriately to a child's hunger and fullness cues.",
+            "A calm mealtime environment can make eating more positive.",
+            "Children may need repeated opportunities to become familiar with new foods.",
+            "Caregivers can model healthy eating habits.",
+            "Food should be offered in safe textures and portions appropriate to the child's development."
+        ],
+        myth: [
+            ["Myth: Children should be forced to finish every meal.", "Fact: Responsive feeding respects hunger and fullness cues."],
+            ["Myth: A child dislikes a food forever after refusing it once.", "Fact: Children may need repeated positive exposure to become familiar with new foods."]
+        ],
+        care: [
+            "Create regular and calm mealtimes.",
+            "Offer age-appropriate food variety.",
+            "Avoid force, threats or punishment during meals.",
+            "Encourage children to explore suitable foods.",
+            "Always supervise children while eating."
+        ],
+        warning: [
+            "Persistent refusal of most foods.",
+            "Difficulty chewing or swallowing.",
+            "Frequent coughing or choking during meals.",
+            "Feeding difficulties that affect growth or daily well-being."
+        ],
+        quiz: {
+            question: "What is responsive feeding?",
+            options: ["Forcing children to finish meals", "Responding to hunger and fullness cues", "Allowing children to eat only sweets"],
+            answer: 1,
+            explanation: "Responsive feeding means recognizing and responding appropriately to a child's hunger and fullness cues."
+        },
+        faq: [
+            ["What if a child refuses a new food?", "Offer it again on another occasion without pressure and continue providing a variety of suitable foods."],
+            ["Should screens be used during every meal?", "A calm mealtime without distractions can help children focus on eating and their hunger cues."]
+        ],
+    }
+
+};
+
+
+/* OPEN TOPIC */
+
+function openTopic(topic) {
+
+    const data = topicData[topic];
+
+    if (!data) {
+        alert("Topic information is currently unavailable.");
+        return;
+    }
+
+    document.getElementById("detailTitle").textContent = topic;
+
+    renderTopic(topic, data);
+
+    document.getElementById("topicDetails").classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    activateTab("information");
+    document.querySelector("#topicDetails .close-btn").focus();
+
+}
+
+
+/* RENDER TOPIC CONTENT */
+
+function renderTopic(topic, data) {
+
+    document.getElementById("information").innerHTML = `
+        <span class="learning-kicker">QUICK GUIDE</span>
+        <h3>Understanding ${topic}</h3>
+        <p class="learning-lead">${data.description}</p>
+
+        <h3>Important Information</h3>
+        <ul>${data.information.map(item => `<li>${item}</li>`).join("")}</ul>
+
+        <div class="info-highlight">
+            <strong>Remember:</strong> Every child is different.
+            Feeding and nutrition decisions should consider the child's
+            age, development and individual health needs.
+        </div>
+    `;
+
+
+    document.getElementById("facts").innerHTML = `
+        <h3>Facts vs Myths</h3>
+        <p>Understand common misconceptions about ${topic.toLowerCase()}.</p>
+
+        ${data.myth.map(item => `
+            <div class="info-highlight">
+                <strong>${item[0]}</strong>
+                <p>${item[1]}</p>
+            </div>
+        `).join("")}
+    `;
+
+
+    document.getElementById("lesson").innerHTML = `
+        <h3>Learning Session: ${topic}</h3>
+        <p class="learning-lead">${data.description}</p>
+        <div class="info-highlight"><strong>Key learning points</strong><ul>${data.information.slice(0,4).map(item => `<li>${item}</li>`).join("")}</ul></div>
+        <div class="info-highlight"><strong>Next step for caregivers</strong><p>Take feeding or growth questions to the child's regular health check. Guidance should fit the child's age, development and health needs.</p></div>
+        <p>General education only. For a child who seems seriously unwell, seek medical care promptly.</p>
+    `;
+
+
+    document.getElementById("video").innerHTML = `
+        <h3>Video Learning: ${topic}</h3>
+        <p>These topic-related videos are embedded from UNICEF India. Press play to watch without leaving the lesson.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+            <article class="video-resource" style="display:block;padding:12px">
+                <h4>First foods after six months · UNICEF India</h4>
+                <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#102b37"><iframe src="https://www.youtube-nocookie.com/embed/ShnLuAyMcV0?rel=0" title="UNICEF India: first foods after six months" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+            </article>
+            <article class="video-resource" style="display:block;padding:12px">
+                <h4>Complementary feeding · UNICEF India</h4>
+                <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#102b37"><iframe src="https://www.youtube-nocookie.com/embed/rR8CUTcuESk?rel=0" title="UNICEF India: complementary feeding" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+            </article>
+            <article class="video-resource" style="display:block;padding:12px">
+                <h4>Healthy diets for babies · UNICEF India</h4>
+                <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#102b37"><iframe src="https://www.youtube-nocookie.com/embed/RbthgcN06dE?rel=0" title="UNICEF India: healthy diets for babies" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+            </article>
+        </div>
+        <div class="video-resource">
+            <i class="fa-solid fa-book-open"></i>
+            <div>
+                <h4>More child-health videos · National Health Mission</h4>
+                <p>Open the Government of India video library for child-health learning materials.</p>
+                <a href="https://www.nhm.gov.in/index4.php?lang=1&amp;level=0&amp;lid=777&amp;linkid=533" target="_blank" rel="noopener noreferrer">Open NHM video library ↗</a>
+            </div>
+        </div>
+
+        <div class="info-highlight">
+            Video language may vary. These are educational resources; follow qualified advice for a child’s individual needs.
+        </div>
+    `;
+
+
+    document.getElementById("care").innerHTML = `
+        <h3>Prevention & Care</h3>
+        <p>Helpful practices related to ${topic.toLowerCase()}.</p>
+        <ul>${data.care.map(item => `<li>${item}</li>`).join("")}</ul>
+
+        <div class="info-highlight">
+            Good nutrition, safe food handling and regular health checkups
+            contribute to children's overall well-being.
+        </div>
+    `;
+
+
+    document.getElementById("warning").innerHTML = `
+        <h3>When to Seek Professional Help</h3>
+        <p>
+            Contact a qualified healthcare professional if you notice
+            any of the following concerns:
+        </p>
+
+        <ul>${data.warning.map(item => `<li>${item}</li>`).join("")}</ul>
+
+        <div class="info-highlight">
+            <strong>Important:</strong>
+            If a child has difficulty breathing, becomes unresponsive,
+            has a severe allergic reaction or appears seriously unwell,
+            seek emergency medical care immediately.
+        </div>
+    `;
+
+
+    document.getElementById("quiz").innerHTML = `
+        <h3>Test Your Knowledge</h3>
+        <p>Answer the following question to check your understanding.</p>
+
+        <div class="quiz-box">
+            <div class="quiz-question">${data.quiz.question}</div>
+
+            ${data.quiz.options.map((option,index) => `
+                <button class="quiz-option"
+                    onclick="checkAnswer(this,${index},${data.quiz.answer},'${data.quiz.explanation.replace(/'/g,"\\'")}')">
+                    ${String.fromCharCode(65 + index)}. ${option}
+                </button>
+            `).join("")}
+
+            <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+    `;
+
+
+    document.getElementById("faqs").innerHTML = `
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-list">
+            ${data.faq.map(item => `
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ${item[0]}
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">${item[1]}</div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+
+    document.getElementById("sources").innerHTML = `
+        <h3>Verified Learning References</h3>
+        <p>
+            Use recognized health organizations for further learning
+            about ${topic.toLowerCase()}.
+        </p>
+
+        <div class="source-grid" style="margin-top:15px;">
+
+            <a class="source-card"
+               href="https://www.who.int/health-topics/child-health"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-globe"></i>
+                <div>
+                    <h3>World Health Organization</h3>
+                    <p>Child health information</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://www.unicef.org/nutrition"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-children"></i>
+                <div>
+                    <h3>UNICEF Nutrition</h3>
+                    <p>Child nutrition resources</p>
+                </div>
+            </a>
+
+            <a class="source-card"
+               href="https://nhm.gov.in/"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-hospital"></i>
+                <div>
+                    <h3>National Health Mission</h3>
+                    <p>Indian public health programmes</p>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="info-highlight">
+            These are reference organizations for further learning.
+            Individual information should be checked against current
+            official guidance.
+        </div>
+    `;
+
+
+    /* FAQ EVENTS */
+
+    document.querySelectorAll("#faqs .faq-question").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            const current = this.parentElement;
+
+            document.querySelectorAll("#faqs .faq-item").forEach(item => {
+                if (item !== current) {
+                    item.classList.remove("open");
+                }
+            });
+
+            current.classList.toggle("open");
+
+        });
+
+    });
+
+}
+
+
+/* TAB SWITCHING */
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+        activateTab(this.dataset.tab);
+    });
+
+});
+
+
+function activateTab(tabName) {
+
+    document.querySelectorAll(".tab-btn").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.tab === tabName
+        );
+    });
+
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle(
+            "active",
+            panel.id === tabName
+        );
+    });
+
+}
+
+
+/* QUIZ ANSWER */
+
+function checkAnswer(button, selected, correct, explanation) {
+
+    const options = button.parentElement.querySelectorAll(".quiz-option");
+    const feedback = document.getElementById("quizFeedback");
+
+    options.forEach(option => {
+        option.disabled = true;
+    });
+
+    if (selected === correct) {
+
+        button.classList.add("correct");
+
+        feedback.textContent = "Correct! " + explanation;
+        feedback.style.color = "#23845c";
+
+    } else {
+
+        button.classList.add("wrong");
+        options[correct].classList.add("correct");
+
+        feedback.textContent = "Not quite. " + explanation;
+        feedback.style.color = "#bd5148";
+
+    }
+
+}
+
+
+/* CLOSE TOPIC */
+
+function closeTopic() {
+
+    document.getElementById("topicDetails").classList.remove("active");
+    document.body.style.overflow = "";
+
+}
+
+document.getElementById("topicDetails").addEventListener("click", event => {
+    if (event.target.id === "topicDetails") closeTopic();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.getElementById("topicDetails").classList.contains("active")) closeTopic();
+});
+
+
+/* GENERAL FAQ ACCORDION */
+
+document.querySelectorAll("body > main > .section .faq-question").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const current = this.parentElement;
+
+        document.querySelectorAll("body > main > .section .faq-item").forEach(item => {
+            if (item !== current) {
+                item.classList.remove("open");
+            }
+        });
+
+        current.classList.toggle("open");
+
+    });
+
+});
+
+
+</script>
+
+<script src="js/api-client.js"></script>
+<script src="js/translations-static.js"></script>
+<script src="js/language-client.js"></script>
+</body>
+</html>

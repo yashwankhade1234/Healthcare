@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b5f91">
+
+    <title>HealthCare+ | Healthcare Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/polish.css">
+    <script src="js/api-client.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+<!-- HEADER -->
+<header class="hc-navbar">
+
+    <div class="hc-nav-left">
+        <a href="index.html" class="hc-brand">
+            <span class="hc-logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+
+            <span>
+                <strong>HealthCare<span>+</span></strong>
+                <small data-i18n="brandSubtitle">Health &amp; Hygiene Awareness</small>
+            </span>
+        </a>
+    </div>
+
+    <nav class="hc-primary-nav" aria-label="Main navigation">
+        <a href="index.html#health-awareness" data-i18n="healthAwareness">Health Awareness</a>
+        <a href="medical-camps.html" data-i18n="medicalCamps">Medical Camps</a>
+    </nav>
+
+    <div class="hc-nav-right">
+
+        <div class="hc-profile" id="profileBox">
+            <div class="hc-avatar" id="profileAvatar">U</div>
+
+            <div class="hc-profile-info">
+                <strong id="profileName">Guest User</strong>
+                <small data-i18n="welcomeSmall">Welcome</small>
+            </div>
+        </div>
+
+        <a href="patient_login.html" class="hc-login-btn" id="loginButton" aria-label="Patient login">
+            <i class="fa-solid fa-user"></i>
+            <span data-i18n="patientLogin">Patient Login</span>
+        </a>
+
+        <div class="hc-portal-shortcuts" aria-label="Healthcare portals">
+            <a href="hospital-portal/login.html" class="hc-portal-shortcut hc-hospital-shortcut"><i class="fa-solid fa-hospital-user" aria-hidden="true"></i><span data-i18n="hospitalPortal">Hospital Portal</span></a>
+            <a href="doctor-portal/login.html" class="hc-portal-shortcut hc-doctor-shortcut"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span data-i18n="doctorPortal">Doctor Portal</span></a>
+        </div>
+
+        <label class="hc-header-language" aria-label="Choose language">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <select class="hc-language-select" id="headerLanguageSelect" aria-label="Choose language">
+                <option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिन्दी</option>
+            </select>
+        </label>
+
+        <div class="hc-menu-wrap">
+
+            <button class="hc-menu-btn" id="menuBtn"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <i class="fa-solid fa-ellipsis"></i>
+            </button>
+
+            <div class="hc-dropdown" id="menuDropdown">
+                <div class="hc-dropdown-label" data-i18n="quickMenu">QUICK MENU</div>
+                <a href="index.html"><i class="fa-solid fa-house"></i><span data-i18n="home">Home</span></a>
+                <a href="patient-dashboard.html"><i class="fa-solid fa-user"></i><span data-i18n="patientDashboard">Patient Dashboard</span></a>
+                <a class="hc-portal-mobile-link" href="hospital-portal/login.html"><i class="fa-solid fa-hospital-user"></i><span data-i18n="hospitalPortal">Hospital Portal</span></a>
+                <a class="hc-portal-mobile-link" href="doctor-portal/login.html"><i class="fa-solid fa-user-doctor"></i><span data-i18n="doctorPortal">Doctor Portal</span></a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- DRAWER OVERLAY -->
+<div class="hc-overlay" id="navOverlay"></div>
+
+
+<!-- SIDE DRAWER -->
+<aside class="hc-drawer" id="sideDrawer">
+
+    <div class="hc-drawer-head">
+
+        <div class="hc-brand">
+            <span class="hc-logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+
+            <span>
+                <strong>HealthCare<span>+</span></strong>
+                <small data-i18n="navigationLabel">Navigation</small>
+            </span>
+        </div>
+
+        <button class="hc-close-btn" id="closeDrawer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+    <p class="hc-drawer-label" data-i18n="mainMenu">MAIN MENU</p>
+
+    <nav class="hc-drawer-nav">
+        <a class="active" href="index.html"><i class="fa-solid fa-house"></i><span data-i18n="home">Home</span></a>
+        <a href="index.html#health-awareness"><i class="fa-solid fa-heart-pulse"></i><span data-i18n="healthAwareness">Health Awareness</span></a>
+        <a href="medical-camps.html"><i class="fa-solid fa-hospital"></i><span data-i18n="medicalCamps">Medical Camps</span></a>
+        <a href="maternal-health.html"><i class="fa-solid fa-person-pregnant"></i><span data-i18n="maternalHealth">Maternal Health</span></a>
+        <a href="child-nutrition.html"><i class="fa-solid fa-child"></i><span data-i18n="childNutrition">Child Nutrition</span></a>
+        <a href="patient-dashboard.html"><i class="fa-solid fa-user"></i><span data-i18n="patientDashboard">Patient Dashboard</span></a>
+        <a href="patient_login.html"><i class="fa-solid fa-right-to-bracket"></i><span data-i18n="patientLogin">Patient Login</span></a>
+    </nav>
+
+    <div class="hc-drawer-bottom">
+        <div class="hc-drawer-help">
+            <i class="fa-solid fa-circle-question"></i>
+
+            <div>
+                <strong data-i18n="needHelp">Need help?</strong>
+                <p data-i18n="exploreInfo">Explore our healthcare information.</p>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="hc-main">
+
+    <!-- WELCOME SECTION -->
+    <section class="hc-welcome">
+
+        <div class="hc-welcome-content">
+
+            <span class="hc-eyebrow">
+                <i class="fa-solid fa-shield-heart"></i>
+                <span data-i18n="eyebrow">YOUR HEALTH, OUR PRIORITY</span>
+            </span>
+
+            <h1 id="welcomeTitle" data-i18n="welcomeTitle">Welcome to HealthCare+</h1>
+
+            <p data-i18n="welcomeCopy">
+                Your trusted platform for health awareness, hygiene education,
+                community medical camps and essential healthcare resources.
+            </p>
+
+            <div class="hc-welcome-actions">
+
+                <a href="index.html#health-awareness" class="hc-primary-btn">
+                    <span data-i18n="exploreAwareness">Explore Health Awareness</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="medical-camps.html" class="hc-outline-btn">
+                    <span data-i18n="exploreCamps">Explore Medical Camps</span>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="hc-welcome-art">
+
+            <div class="hc-art-circle">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div class="hc-art-small hc-art-one">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <div class="hc-art-small hc-art-two">
+                <i class="fa-solid fa-stethoscope"></i>
+            </div>
+
+            <div class="hc-art-caption">
+                <strong data-i18n="healthyLiving">Healthy Living</strong>
+                <span data-i18n="startAwareness">Start with awareness</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HEALTH & HYGIENE AWARENESS SECTION -->
+    <section class="hc-awareness-section" id="health-awareness">
+
+        <div class="hc-section-heading">
+
+            <div>
+                <span class="hc-section-tag">
+                    <span data-i18n="sectionTag">LEARN • PREVENT • STAY HEALTHY</span>
+                </span>
+
+                <h2 data-i18n="awarenessTitle">Health &amp; Hygiene Awareness</h2>
+
+                <p data-i18n="awarenessIntro">
+                    Learn important health information and develop
+                    healthy habits for a better life.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hc-topic-grid">
+
+            <!-- 1. MEDICAL CHECKUP CAMPS -->
+            <a href="./medical-camps.html" class="hc-topic-card">
+
+                <div class="hc-topic-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div>
+
+                <h3 data-i18n="campTitle">Medical Checkup Camps</h3>
+
+                <p data-i18n="campCopy">
+                    Discover medical checkup camps and learn about
+                    available healthcare services.
+                </p>
+
+                <span class="hc-topic-link" data-i18n="campCta">Explore Camps →</span>
+
+            </a>
+
+
+            <!-- 2. VERIFIED MEDICAL INFORMATION -->
+            <a href="./verified-information.html" class="hc-topic-card">
+
+                <div class="hc-topic-icon"><i class="fa-solid fa-staff-snake" aria-hidden="true"></i></div>
+
+                <h3 data-i18n="verifiedTitle">Verified Medical Information</h3>
+
+                <p data-i18n="verifiedCopy">
+                    Understand common diseases, symptoms, prevention
+                    and reliable health information.
+                </p>
+
+                <span class="hc-topic-link" data-i18n="verifiedCta">Learn More →</span>
+
+            </a>
+
+
+            <!-- 3. MATERNAL HEALTH -->
+            <a href="./maternal-health.html" class="hc-topic-card">
+
+                <div class="hc-topic-icon"><i class="fa-solid fa-person-pregnant" aria-hidden="true"></i></div>
+
+                <h3 data-i18n="maternalHealth">Maternal Health</h3>
+
+                <p data-i18n="maternalCopy">
+                    Learn about pregnancy care, maternal nutrition
+                    and women's health.
+                </p>
+
+                <span class="hc-topic-link" data-i18n="lessonsVideosCta">Open Lessons &amp; Videos →</span>
+
+            </a>
+
+
+            <!-- 4. CHILD NUTRITION -->
+            <a href="./child-nutrition.html" class="hc-topic-card">
+
+                <div class="hc-topic-icon"><i class="fa-solid fa-child" aria-hidden="true"></i></div>
+
+                <h3 data-i18n="childNutrition">Child Nutrition</h3>
+
+                <p data-i18n="childCopy">
+                    Understand balanced nutrition, healthy growth
+                    and child feeding practices.
+                </p>
+
+                <span class="hc-topic-link" data-i18n="lessonsVideosCta">Open Lessons &amp; Videos →</span>
+
+            </a>
+
+
+            <!-- 5. MENSTRUAL HYGIENE -->
+            <a href="./menstrual-hygiene.html" class="hc-topic-card">
+
+                <div class="hc-topic-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+
+                <h3 data-i18n="menstrualHealth">Menstrual Hygiene</h3>
+
+                <p data-i18n="menstrualCopy">
+                    Learn about menstrual health, personal hygiene
+                    and healthy period practices.
+                </p>
+
+                <span class="hc-topic-link" data-i18n="topicsVideosCta">Open Topics &amp; Videos →</span>
+
+            </a>
+
+
+            <!-- 6. SANITATION & WASTE MANAGEMENT -->
+            <a href="./sanitation-waste.html" class="hc-topic-card">
+                <div class="hc-topic-icon"><i class="fa-solid fa-recycle" aria-hidden="true"></i></div>
+                <h3 data-i18n="sanitationTitle">Sanitation &amp; Waste Management</h3>
+                <p data-i18n="sanitationCopy">Learn household waste segregation, composting, biogas, safe disposal and drinking-water protection.</p>
+                <span class="hc-topic-link" data-i18n="sanitationCta">Open Learning Module →</span>
+            </a>
+
+
+            <!-- 7. GEN Z MENTAL WELLBEING -->
+            <a href="./gen-z-wellbeing.html" class="hc-topic-card">
+                <div class="hc-topic-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+                <h3 data-i18n="genZTitle">Gen Z Mental Wellbeing</h3>
+                <p data-i18n="genZCopy">Learn to recognize stress, low mood and signs of depression, and where to seek support.</p>
+                <span class="hc-topic-link" data-i18n="genZCta">Explore mental wellbeing →</span>
+            </a>
+
+            <!-- 8. YOGA AND HEALTHY MOVEMENT -->
+            <a href="./yoga-wellbeing.html" class="hc-topic-card">
+                <div class="hc-topic-icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></div>
+                <h3 data-i18n="yogaTitle">Health, Yoga &amp; Exercise</h3>
+                <p data-i18n="yogaCopy">Explore yoga, daily exercise, breathing techniques, stretching and healthy lifestyle activities.</p>
+                <span class="hc-topic-link" data-i18n="yogaCta">Explore Yoga →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="hc-footer hc-compact-footer">
+    <a class="hc-footer-home" href="index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>HealthCare+</strong></a>
+    <nav class="hc-footer-links" aria-label="Quick links">
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="index.html#health-awareness" data-i18n="healthAwareness">Health Awareness</a>
+        <a href="medical-camps.html" data-i18n="medicalCamps">Medical Camps</a>
+    </nav>
+    <span class="hc-footer-copyright" data-i18n="copyright">© 2026 HealthCare+. All rights reserved.</span>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // NAVIGATION ELEMENTS
+    // =====================================
+
+    const menuBtn = document.getElementById("menuBtn");
+    const menuDropdown = document.getElementById("menuDropdown");
+    // OPEN MENU
+    function openMenu() {
+
+        if (menuDropdown) menuDropdown.classList.add("show");
+
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "true");
+        }
+
+    }
+
+
+    // CLOSE MENU
+    function closeMenu() {
+
+        if (menuDropdown) menuDropdown.classList.remove("show");
+
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+        }
+
+    }
+
+
+    // MENU BUTTON
+    if (menuBtn) {
+
+        menuBtn.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            if (menuDropdown && menuDropdown.classList.contains("show")) closeMenu();
+            else openMenu();
+
+        });
+
+    }
+
+
+    if (menuDropdown) menuDropdown.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".hc-menu-wrap")) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menuDropdown && menuDropdown.classList.contains("show")) {
+            closeMenu();
+            menuBtn.focus();
+        }
+    });
+// Reflect the server session so patient and doctor accounts land in the right portal.
+    fetch("/api/auth/me", { credentials: "same-origin" })
+        .then(response => response.ok ? window.healthcareReadJson(response, "User session") : null)
+        .then(session => {
+            if (!session || !session.name) return;
+            const profileName = document.getElementById("profileName");
+            const welcomeTitle = document.getElementById("welcomeTitle");
+            const profileAvatar = document.getElementById("profileAvatar");
+            const loginButton = document.getElementById("loginButton");
+            if (profileName) profileName.textContent = session.name;
+            window.__hcSessionFirstName = session.name.split(" ")[0];
+            if (welcomeTitle) {
+                const lang = document.documentElement.lang || "en";
+                const greet = lang === "mr" ? "पुन्हा स्वागत," : lang === "hi" ? "वापसी पर स्वागत है," : "Welcome back,";
+                welcomeTitle.textContent = `${greet} ${window.__hcSessionFirstName}`;
+            }
+            if (profileAvatar) profileAvatar.textContent = session.name.trim().charAt(0).toUpperCase();
+            if (loginButton) {
+                loginButton.href = session.role === "patient" ? "patient-dashboard.html" : session.role === "doctor" ? "doctor-portal/dashboard.html" : "patient_login.html";
+                const label = loginButton.querySelector("span");
+                if (label) {
+                    label.dataset.i18n = "myDashboard";
+                    const lang = document.documentElement.lang || "en";
+                    label.textContent = lang === "mr" ? "माझे डॅशबोर्ड" : lang === "hi" ? "मेरा डैशबोर्ड" : "My Dashboard";
+                }
+            }
+        })
+        .catch(() => {});
+
+});
+
+</script>
+
+
+<script>
+(() => {
+    const messages = {
+            en: {
+            home:"Home", healthAwareness:"Health Awareness", medicalCamps:"Medical Camps", patientDashboard:"Patient Dashboard", doctorPortal:"Doctor Portal", patientLogin:"Patient Login", language:"Language", quickMenu:"QUICK MENU", welcomeSmall:"Welcome", eyebrow:"YOUR HEALTH, OUR PRIORITY", welcomeTitle:"Welcome to HealthCare+", welcomeCopy:"Your trusted platform for health awareness, hygiene education, community medical camps and essential healthcare resources.", exploreAwareness:"Explore Health Awareness", exploreCamps:"Explore Medical Camps", sectionTag:"LEARN • PREVENT • STAY HEALTHY", awarenessTitle:"Health & Hygiene Awareness", awarenessIntro:"Learn important health information and develop healthy habits for a better life.", campTitle:"Medical Checkup Camps", campCopy:"Discover medical checkup camps and learn about available healthcare services.", campCta:"Explore Camps →", verifiedTitle:"Verified Medical Information", verifiedCopy:"Understand common diseases, symptoms, prevention and reliable health information.", verifiedCta:"Learn More →", maternalHealth:"Maternal Health", maternalCopy:"Learn about pregnancy care, maternal nutrition and women's health.", childNutrition:"Child Nutrition", childCopy:"Understand balanced nutrition, healthy growth and child feeding practices.", menstrualHealth:"Menstrual Hygiene", menstrualCopy:"Learn about menstrual health, personal hygiene and healthy period practices.", yogaTitle:"Health, Yoga & Exercise", yogaShort:"Yoga & Activity", yogaCopy:"Explore yoga, daily exercise, breathing techniques, stretching and healthy lifestyle activities.", lessonsVideosCta:"Open Lessons & Videos →", topicsVideosCta:"Open Topics & Videos →", overviewVideosCta:"Open Overview & Videos →", explore:"Explore", healthTopics:"Health Topics", account:"Account", footerCopy:"Clear, trusted health learning for everyday life.", copyright:"© 2026 HealthCare+. All rights reserved.", footerTagline:"Health Awareness • Hygiene Education • Community Healthcare", healthyLiving:"Healthy Living", startAwareness:"Start with awareness"
+        },
+        mr: {
+            home:"मुख्यपृष्ठ", healthAwareness:"आरोग्य जागरूकता", medicalCamps:"आरोग्य तपासणी शिबिरे", patientDashboard:"रुग्ण डॅशबोर्ड", doctorPortal:"डॉक्टर पोर्टल", patientLogin:"रुग्ण लॉगिन", language:"भाषा", quickMenu:"द्रुत मेनू", welcomeSmall:"स्वागत", eyebrow:"तुमचे आरोग्य, आमची प्राथमिकता", welcomeTitle:"HealthCare+ मध्ये आपले स्वागत", welcomeCopy:"आरोग्य जागरूकता, स्वच्छता शिक्षण, सामुदायिक आरोग्य शिबिरे आणि आवश्यक आरोग्य माहिती—सर्व एका ठिकाणी.", exploreAwareness:"आरोग्य माहिती पाहा", exploreCamps:"आरोग्य शिबिरे पाहा", sectionTag:"शिका • प्रतिबंध करा • निरोगी रहा", awarenessTitle:"आरोग्य आणि स्वच्छता जागरूकता", awarenessIntro:"महत्त्वाची आरोग्य माहिती जाणून घ्या आणि निरोगी सवयी अंगीकारा.", campTitle:"आरोग्य तपासणी शिबिरे", campCopy:"आरोग्य तपासणी शिबिरे आणि उपलब्ध आरोग्य सेवा जाणून घ्या.", campCta:"शिबिरे पाहा →", verifiedTitle:"विश्वसनीय वैद्यकीय माहिती", verifiedCopy:"सामान्य आजार, लक्षणे, प्रतिबंध आणि विश्वासार्ह आरोग्य माहिती समजून घ्या.", verifiedCta:"अधिक जाणून घ्या →", maternalHealth:"मातृ आरोग्य", maternalCopy:"गर्भधारणेची काळजी, मातृ पोषण आणि महिलांच्या आरोग्याविषयी जाणून घ्या.", childNutrition:"बाल पोषण", childCopy:"संतुलित आहार, निरोगी वाढ आणि बाल आहार पद्धती जाणून घ्या.", menstrualHealth:"मासिक पाळीची स्वच्छता", menstrualCopy:"मासिक पाळीचे आरोग्य, वैयक्तिक स्वच्छता आणि काळजी जाणून घ्या.", yogaTitle:"आरोग्य, योग आणि व्यायाम", yogaShort:"योग आणि हालचाल", yogaCopy:"योग, दैनंदिन हालचाल, श्वसन, स्ट्रेचिंग आणि आरोग्यदायी सवयी जाणून घ्या.", lessonsVideosCta:"धडे आणि व्हिडिओ पाहा →", topicsVideosCta:"विषय आणि व्हिडिओ पाहा →", overviewVideosCta:"आढावा आणि व्हिडिओ पाहा →", explore:"विभाग", healthTopics:"आरोग्य विषय", account:"खाते", footerCopy:"दैनंदिन जीवनासाठी सोपे आणि विश्वासार्ह आरोग्य शिक्षण.", copyright:"© 2026 HealthCare+. सर्व हक्क राखीव.", footerTagline:"आरोग्य जागरूकता • स्वच्छता शिक्षण • सामुदायिक आरोग्य", healthyLiving:"निरोगी जीवन", startAwareness:"जागरूकतेपासून सुरुवात"
+        },
+        hi: {
+            home:"होम", healthAwareness:"स्वास्थ्य जागरूकता", medicalCamps:"स्वास्थ्य जाँच शिविर", patientDashboard:"रोगी डैशबोर्ड", doctorPortal:"डॉक्टर पोर्टल", patientLogin:"रोगी लॉगिन", language:"भाषा", quickMenu:"त्वरित मेनू", welcomeSmall:"स्वागत है", eyebrow:"आपका स्वास्थ्य, हमारी प्राथमिकता", welcomeTitle:"HealthCare+ में आपका स्वागत है", welcomeCopy:"स्वास्थ्य जागरूकता, स्वच्छता शिक्षा, सामुदायिक स्वास्थ्य शिविर और ज़रूरी स्वास्थ्य जानकारी—सब एक जगह।", exploreAwareness:"स्वास्थ्य जानकारी देखें", exploreCamps:"स्वास्थ्य शिविर देखें", sectionTag:"सीखें • बचाव करें • स्वस्थ रहें", awarenessTitle:"स्वास्थ्य और स्वच्छता जागरूकता", awarenessIntro:"महत्वपूर्ण स्वास्थ्य जानकारी जानें और स्वस्थ आदतें अपनाएँ।", campTitle:"स्वास्थ्य जाँच शिविर", campCopy:"स्वास्थ्य जाँच शिविरों और उपलब्ध सेवाओं के बारे में जानें।", campCta:"शिविर देखें →", verifiedTitle:"विश्वसनीय चिकित्सा जानकारी", verifiedCopy:"आम बीमारियों, लक्षणों, बचाव और भरोसेमंद स्वास्थ्य जानकारी को समझें।", verifiedCta:"और जानें →", maternalHealth:"मातृ स्वास्थ्य", maternalCopy:"गर्भावस्था की देखभाल, मातृ पोषण और महिलाओं के स्वास्थ्य के बारे में जानें।", childNutrition:"बाल पोषण", childCopy:"संतुलित पोषण, स्वस्थ विकास और बच्चों के भोजन की जानकारी लें।", menstrualHealth:"मासिक धर्म स्वच्छता", menstrualCopy:"मासिक धर्म स्वास्थ्य, व्यक्तिगत स्वच्छता और देखभाल के बारे में जानें।", yogaTitle:"स्वास्थ्य, योग और व्यायाम", yogaShort:"योग और गतिविधि", yogaCopy:"योग, दैनिक गतिविधि, साँस के अभ्यास, स्ट्रेचिंग और स्वस्थ आदतें जानें।", lessonsVideosCta:"पाठ और वीडियो खोलें →", topicsVideosCta:"विषय और वीडियो खोलें →", overviewVideosCta:"अवलोकन और वीडियो खोलें →", explore:"देखें", healthTopics:"स्वास्थ्य विषय", account:"खाता", footerCopy:"रोज़मर्रा के जीवन के लिए सरल और भरोसेमंद स्वास्थ्य शिक्षा।", copyright:"© 2026 HealthCare+. सर्वाधिकार सुरक्षित।", footerTagline:"स्वास्थ्य जागरूकता • स्वच्छता शिक्षा • सामुदायिक स्वास्थ्य", healthyLiving:"स्वस्थ जीवन", startAwareness:"जागरूकता से शुरुआत"
+        }
+    };
+    messages.en.hospitalPortal = "Hospital Portal";
+    messages.mr.hospitalPortal = "रुग्णालय पोर्टल";
+    messages.hi.hospitalPortal = "अस्पताल पोर्टल";
+    Object.assign(messages.en, { sanitationTitle:"Sanitation & Waste Management", sanitationCopy:"Learn household waste segregation, composting, biogas, safe disposal and drinking-water protection.", sanitationCta:"Open Learning Module →", welcomeSmall:"Welcome", brandSubtitle:"Health & Hygiene Awareness", healthyLiving:"Healthy Living", startAwareness:"Start with awareness", genZTitle:"Gen Z Mental Wellbeing", genZCopy:"Learn to recognize stress, low mood and signs of depression, and where to seek support.", genZCta:"Explore mental wellbeing →", yogaCta:"Explore Yoga →", navigationLabel:"Navigation", mainMenu:"MAIN MENU", needHelp:"Need help?", exploreInfo:"Explore our healthcare information.", myDashboard:"My Dashboard" });
+    Object.assign(messages.mr, { sanitationTitle:"स्वच्छता आणि कचरा व्यवस्थापन", sanitationCopy:"घरगुती कचरा वर्गीकरण, कंपोस्ट, बायोगॅस, सुरक्षित विल्हेवाट आणि पाणी संरक्षण शिका.", sanitationCta:"शिकण्याचा विभाग उघडा →", welcomeSmall:"स्वागत", brandSubtitle:"आरोग्य आणि स्वच्छता जागरूकता", healthyLiving:"निरोगी जीवन", startAwareness:"जागरूकतेपासून सुरुवात", genZTitle:"तरुणांचे मानसिक आरोग्य", genZCopy:"ताण, खिन्न मनःस्थिती आणि नैराश्याची चिन्हे ओळखा; मदत कुठे मिळेल ते जाणून घ्या.", genZCta:"मानसिक आरोग्य जाणून घ्या →", yogaCta:"योगाविषयी जाणून घ्या →", navigationLabel:"दिशादर्शक", mainMenu:"मुख्य मेनू", needHelp:"मदत हवी आहे का?", exploreInfo:"आमची आरोग्य माहिती पहा.", myDashboard:"माझे डॅशबोर्ड" });
+    Object.assign(messages.hi, { sanitationTitle:"स्वच्छता और कचरा प्रबंधन", sanitationCopy:"घरेलू कचरा अलग करना, खाद, बायोगैस, सुरक्षित निपटान और पानी की सुरक्षा सीखें।", sanitationCta:"सीखने का मॉड्यूल खोलें →", welcomeSmall:"स्वागत है", brandSubtitle:"स्वास्थ्य और स्वच्छता जागरूकता", healthyLiving:"स्वस्थ जीवन", startAwareness:"जागरूकता से शुरुआत", genZTitle:"Gen Z का मानसिक स्वास्थ्य", genZCopy:"तनाव, उदासी और अवसाद के संकेत पहचानें और जानें कि सहायता कहाँ मिलेगी।", genZCta:"मानसिक स्वास्थ्य जानें →", yogaCta:"योग के बारे में जानें →", navigationLabel:"नेविगेशन", mainMenu:"मुख्य मेनू", needHelp:"मदद चाहिए?", exploreInfo:"हमारी स्वास्थ्य जानकारी देखें।", myDashboard:"मेरा डैशबोर्ड" });
+    const selects = [document.getElementById("headerLanguageSelect")].filter(Boolean);
+    function applyLanguage(language) {
+        const selected = messages[language] ? language : "en";
+        document.documentElement.lang = selected;
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const translated = messages[selected][element.dataset.i18n];
+            if (translated) element.textContent = translated;
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            const translated = messages[selected][element.dataset.i18nPlaceholder];
+            if (translated) element.placeholder = translated;
+        });
+        selects.forEach(select => select.value = selected);
+        if (window.__hcSessionFirstName) {
+            const welcomeTitle = document.getElementById("welcomeTitle");
+            if (welcomeTitle) {
+                const greet = selected === "mr" ? "पुन्हा स्वागत," : selected === "hi" ? "वापसी पर स्वागत है," : "Welcome back,";
+                welcomeTitle.textContent = `${greet} ${window.__hcSessionFirstName}`;
+            }
+        }
+        try { localStorage.setItem("hc-dashboard-language", selected); } catch (error) {}
+    }
+    selects.forEach(select => select.addEventListener("change", () => applyLanguage(select.value)));
+    let saved = "en";
+    try { saved = localStorage.getItem("hc-dashboard-language") || "en"; } catch (error) {}
+    applyLanguage(saved);
+})();
+</script>
+
+</body>
+</html>

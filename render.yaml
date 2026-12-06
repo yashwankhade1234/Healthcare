@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: healthcare-plus-demo
+    runtime: node
+    plan: free
+    buildCommand: node --check server.mjs
+    startCommand: npm start
+    healthCheckPath: /api/health
+    
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /opt/render/project/src/storage/healthcare.sqlite3
+      - key: OPEN_BROWSER
+        value: "0"
+      - key: HOSPITAL_SIGNUP_CODE
+        sync: false
+      - key: TRANSLATION_PROVIDER
+        value: auto
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_TRANSLATION_MODEL
+        value: openrouter/free
+      - key: SESSION_HOURS
+        value: "168"
